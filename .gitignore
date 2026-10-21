@@ -1,0 +1,28 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Python virtual environments
+.venv/
+venv/
+
+# Environment variables and local secrets
+.env
+.env.*
+
+# Keep an example configuration file if added later
+!.env.example
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local logs
+*.log
