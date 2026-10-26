@@ -1,0 +1,131 @@
+/* ScamShield — Base website styling */
+
+:root {
+    --background: #0b1120;
+    --surface: #151f32;
+    --primary: #38bdf8;
+    --text: #f1f5f9;
+    --muted: #a8b5c7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    padding: 48px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #111c35, #163b60);
+    border-bottom: 1px solid #263b56;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    color: var(--primary);
+}
+
+header p {
+    margin-bottom: 0;
+    color: var(--muted);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    background: #101a2b;
+    border-bottom: 1px solid #263449;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background: #203650;
+    color: var(--primary);
+}
+
+main {
+    width: min(100% - 32px, 960px);
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+main > h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 8px;
+}
+
+main > p {
+    color: var(--muted);
+    max-width: 650px;
+}
+
+section {
+    margin-top: 28px;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid #29384f;
+    border-radius: 16px;
+}
+
+section h2 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+section p {
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    padding: 24px 16px;
+    border-top: 1px solid #263449;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 32px 16px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    nav {
+        gap: 6px;
+    }
+
+    nav a {
+        padding: 8px 10px;
+    }
+
+    section {
+        padding: 20px;
+    }
+}
