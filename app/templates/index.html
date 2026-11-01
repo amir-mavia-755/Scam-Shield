@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ScamShield | Stay Safe Online</title>
     <link rel="stylesheet"
-    href="{{url_for('static', filename='css/style.css')}}">
+    href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <header>
@@ -13,39 +14,150 @@
         <p>Your first step towards safer digital living.</p>
     </header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#message-check">Message Checker</a>
-        <a href="#url-check">URL Checker</a>
-        <a href="#awareness">Safety Awareness</a>
-    </nav>
+```
+<nav>
+    <a href="#home">Home</a>
+    <a href="#message-check">Message Checker</a>
+    <a href="#url-check">URL Checker</a>
+    <a href="#awareness">Safety Awareness</a>
+</nav>
 
-    <main id="home">
-        <h2>Think Before You Click.</h2>
+<main id="home">
+    <h2>Think Before You Click.</h2>
+    <p>
+        Learn to recognise suspicious messages and links
+        before sharing personal information.
+    </p>
+
+    {% if error %}
+        <section>
+            <h2>Input Error</h2>
+            <p>{{ error }}</p>
+        </section>
+    {% endif %}
+
+    <section id="message-check">
+        <h2>Check a Suspicious Message</h2>
+
         <p>
-            Learn to recognise suspicious messages and links
-            before sharing personal information.
+            Paste a suspicious message below to identify
+            potential scam indicators.
         </p>
 
-        <section id="message-check">
-            <h2>Check a Suspicious Message</h2>
-            <p>Our message analysis feature will be added here.</p>
-        </section>
+        <form action="/check-message" method="POST">
+            <textarea
+                name="message"
+                placeholder="Paste your suspicious message here..."
+                rows="6"
+                required
+            ></textarea>
 
-        <section id="url-check">
-            <h2>Check a Suspicious URL</h2>
-            <p>Our URL analysis feature will be added here.</p>
-        </section>
+            <button type="submit">Analyze Message</button>
+        </form>
 
-        <section id="awareness">
-            <h2>Cyber Safety Awareness</h2>
-            <p>Learn how to recognise and respond to online scams.</p>
-        </section>
-    </main>
+        {% if message_result %}
+            <div class="result">
+                <h3>Message Analysis Result</h3>
 
-    <footer>
-        <p>ScamShield — Stay Alert. Stay Safe.</p>
-        <p>Risk assessments are indicators, not guarantees.</p>
-    </footer>
+                <p>
+                    <strong>Risk Score:</strong>
+                    {{ message_result.risk_score }}/100
+                </p>
+
+                <p>
+                    <strong>Risk Level:</strong>
+
+                    <span class="risk-badge risk-{{ message_result.risk_level|lower }}">
+                        {{ message_result.risk_level }}
+                    </span>
+                </p>
+
+                <p>{{ message_result.message }}</p>
+
+                <h4>Detected Indicators</h4>
+
+                {% if message_result.detected_indicators %}
+                    <ul>
+                        {% for indicator in message_result.detected_indicators %}
+                            <li>
+                                {{ indicator.category }}:
+                                {{ indicator.matched_phrase }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No known suspicious indicators detected.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section id="url-check">
+        <h2>Check a Suspicious URL</h2>
+
+        <p>
+            Enter a URL to examine its structure
+            and identify potential security indicators.
+        </p>
+
+        <form action="/check-url" method="POST">
+            <input
+                type="text"
+                name="url"
+                placeholder="https://example.com"
+                required
+            >
+
+            <button type="submit">Analyze URL</button>
+        </form>
+
+        {% if url_result %}
+            <div class="result">
+                <h3>URL Analysis Result</h3>
+
+                <p>
+                    <strong>Risk Score:</strong>
+                    {{ url_result.risk_score }}/100
+                </p>
+
+                <p>
+                    <strong>Risk Level:</strong>
+
+                    <span class="risk-badge risk-{{ url_result.risk_level|lower }}">
+                        {{ url_result.risk_level }}
+                    </span>
+                </p>
+
+                <p>{{ url_result.message }}</p>
+
+                <h4>Detected Indicators</h4>
+
+                {% if url_result.detected_indicators %}
+                    <ul>
+                        {% for indicator in url_result.detected_indicators %}
+                            <li>{{ indicator }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No known suspicious indicators detected.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section id="awareness">
+        <h2>Cyber Safety Awareness</h2>
+        <p>
+            Learn how to recognise and respond to online scams.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>ScamShield — Stay Alert. Stay Safe.</p>
+    <p>Risk assessments are indicators, not guarantees.</p>
+</footer>
+```
+
 </body>
 </html>
