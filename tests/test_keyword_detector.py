@@ -56,6 +56,64 @@ class TestKeywordDetector(unittest.TestCase):
             {"category": "threats", "keyword": "arrest"},
             result
         )
+        
+    def test_financial_activity_detection(self):
+        result = detect_suspicious_keywords(
+            "Transfer the payment to claim your refund."
+        )
+
+        self.assertIn(
+            {"category": "financial_activity", "keyword": "transfer"},
+            result
+        )
+
+        self.assertIn(
+            {"category": "financial_activity", "keyword": "payment"},
+            result
+        )
+
+        self.assertIn(
+            {"category": "financial_activity", "keyword": "refund"},
+            result
+        )
+
+    def test_identity_verification_detection(self):
+        result = detect_suspicious_keywords(
+            "Complete your KYC verification."
+        )
+
+        self.assertIn(
+            {"category": "identity_verification", "keyword": "kyc"},
+            result
+        )
+
+        self.assertIn(
+            {"category": "identity_verification", "keyword": "verification"},
+            result
+        )
+        
+    def test_overlapping_keyword_detection(self):
+        result = detect_suspicious_keywords(
+            "Share your one-time password."
+        )
+
+        self.assertIn(
+            {
+                "category": "sensitive_information",
+                "keyword": "one-time password"
+            },
+            result
+        )
+
+        self.assertNotIn(
+            {
+                "category": "sensitive_information",
+                "keyword": "password"
+            },
+            result
+        )
+
+
 
     def test_invalid_input(self):
         with self.assertRaises(TypeError):
