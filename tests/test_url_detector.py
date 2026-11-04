@@ -73,6 +73,25 @@ class TestURLDetector(unittest.TestCase):
     def test_empty_url(self):
         with self.assertRaises(ValueError):
             analyze_url("")
+    def test_normal_url_has_zero_risk(self):
+        result = analyze_url("https://google.com")
+
+        self.assertEqual(result["risk_score"], 0)
+        self.assertEqual(result["risk_level"], "Low")
+
+    def test_ip_address_and_http_risk_score(self):
+        result = analyze_url("http://192.168.1.10/login")
+
+        self.assertEqual(result["risk_score"], 40)
+        self.assertEqual(result["risk_level"], "Medium")
+
+    def test_brand_impersonation_risk_score(self):
+        result = analyze_url(
+            "https://paypal.com.example.net/login"
+        )
+
+        self.assertEqual(result["risk_score"], 30)
+        self.assertEqual(result["risk_level"], "Medium")
 
 
 if __name__ == "__main__":
