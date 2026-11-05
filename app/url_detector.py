@@ -2,6 +2,7 @@
 import re
 import ipaddress
 from urllib.parse import urlparse
+from app.risk_scorer import assess_risk
 
 
 def analyze_url(url):
@@ -84,8 +85,12 @@ def analyze_url(url):
                 "matched_value": brand
             })
 
+    risk_assessment = assess_risk(detected_indicators)
+
     return {
         "url": url,
+        "risk_score": risk_assessment["risk_score"],
+        "risk_level": risk_assessment["risk_level"],
         "detected_indicators": detected_indicators,
         "message": (
             "Potentially suspicious URL indicators detected."
@@ -93,3 +98,4 @@ def analyze_url(url):
             else "No known suspicious URL indicators detected."
         )
     }
+

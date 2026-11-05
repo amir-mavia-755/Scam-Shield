@@ -1,3 +1,4 @@
+from app.risk_scorer import assess_risk
 def analyze_message(message):
     """
     Analyze a message for common scam indicators.
@@ -45,15 +46,10 @@ def analyze_message(message):
                     "matched_phrase": phrase,
                 })
 
-    unique_categories = {item["category"] for item in detected_indicators}
-    risk_score = min(len(unique_categories) * 25, 100)
+    risk_assessment = assess_risk(detected_indicators)
 
-    if risk_score >= 75:
-        risk_level = "High"
-    elif risk_score >= 25:
-        risk_level = "Medium"
-    else:
-        risk_level = "Low"
+    risk_score = risk_assessment["risk_score"]
+    risk_level = risk_assessment["risk_level"]
 
     return {
         "risk_score": risk_score,
