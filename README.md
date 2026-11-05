@@ -35,7 +35,7 @@ understand the reasons why it may be risky.
 Initial setup and planning.
 
 ## Team
-Amir Mavia
-Ahmed Junaid
-Ayesha Kousar
+Amir Mavia,
+Ahmed Junaid,
+Ayesha Kousar and
 Kajal Kumari
