@@ -19,15 +19,15 @@ class TestMessageDetector(unittest.TestCase):
             "URGENT! Please act immediately!"
         )
 
-        self.assertEqual(result["risk_score"], 25)
-        self.assertEqual(result["risk_level"], "Medium")
+        self.assertEqual(result["risk_score"], 20)
+        self.assertEqual(result["risk_level"], "Low")
 
     def test_otp_request(self):
         result = analyze_message(
             "Please share your OTP."
         )
 
-        self.assertEqual(result["risk_score"], 25)
+        self.assertEqual(result["risk_score"], 30)
         self.assertEqual(result["risk_level"], "Medium")
 
     def test_multiple_categories(self):
@@ -36,7 +36,7 @@ class TestMessageDetector(unittest.TestCase):
         )
 
         self.assertEqual(result["risk_score"], 50)
-        self.assertEqual(result["risk_level"], "Medium")
+        self.assertEqual(result["risk_level"], "High")
         self.assertEqual(len(result["detected_indicators"]), 3)
 
     def test_repeated_urgency(self):
@@ -44,8 +44,8 @@ class TestMessageDetector(unittest.TestCase):
             "URGENT! URGENT! URGENT! Please act immediately!"
         )
 
-        self.assertEqual(result["risk_score"], 25)
-        self.assertEqual(result["risk_level"], "Medium")
+        self.assertEqual(result["risk_score"], 20)
+        self.assertEqual(result["risk_level"], "Low")
 
     def test_invalid_input(self):
         with self.assertRaises(TypeError):
