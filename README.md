@@ -35,6 +35,7 @@ understand the reasons why it may be risky.
 Initial setup and planning.
 
 ## Team
-
-Project members and their responsibilities will be added
-after the team finalises its work allocation.
+Amir Mavia,
+Ahmed Junaid,
+Ayesha Kousar and
+Kajal Kumari
