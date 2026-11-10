@@ -128,4 +128,153 @@ footer {
     section {
         padding: 20px;
     }
+    nav {
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    textarea,
+    input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+/* Message Checker analysis results */
+#message-result {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid rgba(72, 220, 255, 0.45);
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        rgba(12, 32, 82, 0.95),
+        rgba(15, 66, 115, 0.95)
+    );
+    color: #f2f8ff;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+#message-result h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #48dcff;
+    font-size: 1.4rem;
+}
+
+#message-result p {
+    margin: 12px 0;
+}
+
+#message-result p:last-child {
+    margin-bottom: 0;
+}
+
+#message-result:empty {
+    display: none;
+}
+
+/* =================================
+   SCAMSHIELD URL CHECKER
+================================= */
+
+#url-check {
+    padding: 25px;
+    margin: 25px 0;
+    border: 1px solid rgba(72, 220, 255, 0.35);
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        rgba(12, 32, 82, 0.95),
+        rgba(15, 66, 115, 0.95)
+    );
+    color: #f2f8ff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+#url-check h2 {
+    color: #48dcff;
+    margin-bottom: 12px;
+}
+
+#url-check p {
+    line-height: 1.7;
+}
+
+#url-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#url-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #48dcff;
+    border-radius: 9px;
+    background: #10264f;
+    color: white;
+    font-size: 16px;
+}
+
+#url-input::placeholder {
+    color: #b5c5dc;
+}
+
+#url-form button {
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #168bd0;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#url-form button:hover {
+    background: #0874b5;
+}
+
+#url-result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: rgba(5, 18, 48, 0.85);
+    color: #f2f8ff;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#url-result h3 {
+    color: #ffbd59;
+}
+
+#url-result li {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+    #url-check {
+        padding: 18px;
+    }
+}
+/* Accessibility: Keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #00e5ff;
+    outline-offset: 4px;
+    border-radius: 6px;
 }

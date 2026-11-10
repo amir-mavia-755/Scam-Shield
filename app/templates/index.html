@@ -27,25 +27,224 @@
             before sharing personal information.
         </p>
 
-        <section id="message-check">
-            <h2>Check a Suspicious Message</h2>
-            <p>Our message analysis feature will be added here.</p>
-        </section>
+    <section id="message-check">
+        <h2>Check a Suspicious Message</h2>
 
-        <section id="url-check">
-            <h2>Check a Suspicious URL</h2>
-            <p>Our URL analysis feature will be added here.</p>
-        </section>
+        <p>
+            Paste a suspicious message below to check for common scam warning signs.
+        </p>
+
+        <form id="message-form">
+        <label for="message-input">
+            Suspicious message
+        </label>
+
+        <textarea
+            id="message-input"
+            name="message"
+            rows="6"
+            maxlength="5000"
+            placeholder="Paste your suspicious SMS or message here..."
+            required
+        ></textarea>
+        <p id="character-count">0 / 5000 characters</p>
+
+        <button type="submit">
+            Analyze Message
+        </button>
+    </form>
+
+    <div
+        id="message-result"
+        role="status"
+        aria-live="polite"
+    ></div>
+    </section>
 
         <section id="awareness">
             <h2>Cyber Safety Awareness</h2>
             <p>Learn how to recognise and respond to online scams.</p>
         </section>
-    </main>
+    <section id="url-check">
+    <h2>URL Safety Checker</h2>
+    <p>Check suspicious website links before visiting them.</p>
+
+    <form id="url-form">
+        <label for="url-input">Enter website URL:</label>
+
+        <input
+            type="url"
+            id="url-input"
+            placeholder="https://example.com"
+            required
+        >
+
+        <button type="submit">Check URL</button>
+    </form>
+
+    <div
+    id="url-result"
+    role="status"
+    aria-live="polite"
+></div>
+</section>
+</main>
 
     <footer>
         <p>ScamShield — Stay Alert. Stay Safe.</p>
         <p>Risk assessments are indicators, not guarantees.</p>
     </footer>
+    <script>
+    const messageForm = document.getElementById("message-form");
+    const messageInput = document.getElementById("message-input");
+    const characterCount = document.getElementById("character-count");
+
+    messageInput.addEventListener("input", function() {
+    characterCount.textContent =
+        messageInput.value.length + " / 5000 characters";
+    });
+    const messageResult = document.getElementById("message-result");
+
+    messageForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = messageInput.value.trim();
+
+    if (!message) {
+        messageResult.textContent = "Please enter a message to analyze.";
+        return;
+    }
+
+    messageResult.textContent = "Analyzing message...";
+    const messageButton = messageForm.querySelector("button");
+messageButton.disabled = true;
+messageButton.textContent = "Analyzing...";
+
+    try {
+        const response = await fetch("/analyze-message", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: message })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            messageResult.textContent =
+                result.error || "Unable to analyze this message.";
+            return;
+        }
+
+        messageResult.replaceChildren();
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Analysis Result";
+        messageResult.appendChild(heading);
+
+        const risk = document.createElement("p");
+        risk.textContent = "Risk level: " + (result.risk || "Unknown");
+        messageResult.appendChild(risk);
+
+        const signs = document.createElement("p");
+        signs.textContent = "Warning signs: " +
+            ((result.warning_signs || []).length
+            ? result.warning_signs.join(", ")
+            : "None detected");
+        messageResult.appendChild(signs);
+
+        const advice = document.createElement("p");
+        advice.textContent = "Safety advice: " +
+            (result.advice || "Stay cautious and verify the sender.");
+        messageResult.appendChild(advice);
+
+        } catch (error) {
+        messageResult.textContent =
+            "Could not connect to the server. Please try again.";
+        console.error(error);
+        }
+        finally {
+    messageButton.disabled = false;
+    messageButton.textContent = "Analyze Message";
+}
+});
+const urlForm = document.getElementById("url-form");
+const urlInput = document.getElementById("url-input");
+const urlResult = document.getElementById("url-result");
+
+urlForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const url = urlInput.value.trim();
+
+    urlResult.textContent = "Checking URL...";
+    const checkButton = urlForm.querySelector("button");
+
+checkButton.disabled = true;
+checkButton.textContent = "Analyzing...";
+
+    try {
+        const response = await fetch("/analyze-url", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ url: url })
+        });
+
+        let result;
+
+try {
+    result = await response.json();
+} catch (error) {
+    urlResult.textContent =
+        "Invalid response from server. Please try again.";
+    return;
+}
+
+        if (!response.ok) {
+            urlResult.textContent = result.error || "Unable to check URL.";
+            return;
+        }
+
+        urlResult.textContent = "";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Result: " + result.status;
+        if (result.status === "Suspicious") {
+    heading.style.color = "#ff5c5c";
+} else {
+    heading.style.color = "#4ade80";
+}
+        urlResult.appendChild(heading);
+
+        const message = document.createElement("p");
+        message.textContent = result.message;
+        urlResult.appendChild(message);
+
+        if ((result.warnings || []).length > 0) {
+            const list = document.createElement("ul");
+
+            result.warnings.forEach(function(warning) {
+                const item = document.createElement("li");
+                item.textContent = warning;
+                list.appendChild(item);
+            });
+
+            urlResult.appendChild(list);
+        }
+
+    } catch (error) {
+        urlResult.textContent =
+            "Could not connect to the server. Please try again.";
+        console.error(error);
+    }
+    finally {
+    checkButton.disabled = false;
+    checkButton.textContent = "Check URL";
+}
+});
+</script>
 </body>
 </html>
