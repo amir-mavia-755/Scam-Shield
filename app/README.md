@@ -16,10 +16,12 @@ Technologies Used
 
 Main Features
 
-1. Message Checker – Analyzes submitted messages for suspicious warning signs.
-2. URL Checker – Checks submitted URLs for suspicious patterns.
-3. Safety Awareness – Provides cybersecurity awareness information.
-4. Responsive Design – Supports desktop and mobile screens.
+1. Message Checker – Analyses submitted messages for suspicious warning signs.
+2. URL Checker – Checks submitted URLs for suspicious patterns and security indicators.
+3. Multiple URL Analysis – Allows users to submit multiple URLs, one per line, and analyse each URL individually.
+4. Combined Detector – Analyses messages, identifies suspicious indicators, extracts URLs, and performs individual URL analysis.
+5. Safety Awareness – Provides cybersecurity awareness information and safety recommendations.
+6. Responsive Design – Supports desktop and mobile screens.
 
 Frontend Responsibilities
 
@@ -52,6 +54,9 @@ No.| Test Scenario| Expected Result| Status
 7| Invalid URL| Invalid URL validation message displayed| Passed
 8| Message with multiple indicators| Multiple indicators and combined risk displayed| Passed
 9| Message with no suspicious indicators| Low risk and no indicators displayed| Passed
+10| Multiple URL analysis | Each submitted URL is analysed separately and its result is displayed.| Passed
+11| Combined message and URL analysis | Message indicators are detected, URLs are extracted, and individual URL analysis is displayed.| Passed
+
 
 Testing Notes
 
@@ -60,6 +65,9 @@ Testing Notes
 - Empty and invalid inputs were tested.
 - Multiple warning indicators were checked.
 - Results are based on the nine tested scenarios and do not guarantee detection of every scam.
+- Multiple URLs were submitted and analysed individually.
+- Combined Detector results were checked for message indicators, extracted URLs, and individual URL    risk  assessments.
+
 
 Limitations
 
