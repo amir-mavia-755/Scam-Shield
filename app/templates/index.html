@@ -72,12 +72,13 @@
     <form id="url-form">
         <label for="url-input">Enter website URL:</label>
 
-        <input
-            type="url"
-            id="url-input"
-            placeholder="https://example.com"
-            required
-        >
+        <textarea
+    id="url-input"
+    name="urls"
+    rows="5"
+    placeholder="Enter one URL per line&#10;https://example.com&#10;https://www.wikipedia.org"
+    required
+></textarea>
 
         <button type="submit">Check URL</button>
     </form>
@@ -268,99 +269,104 @@ const urlResult = document.getElementById("url-result");
 urlForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const url = urlInput.value.trim();
+    const urls = urlInput.value
+        .split(/\r?\n/)
+        .map(url => url.trim())
+        .filter(url => url.length > 0);
 
-    urlResult.textContent = "Checking URL...";
+    urlResult.replaceChildren();
+
+    if (urls.length === 0) {
+        urlResult.textContent = "Please enter at least one URL.";
+        return;
+    }
 
     const checkButton = urlForm.querySelector("button");
     checkButton.disabled = true;
     checkButton.textContent = "Analyzing...";
 
     try {
-        const response = await fetch("/analyze-url", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ url: url })
-        });
+        for (const url of urls) {
+            const section = document.createElement("div");
+            section.textContent = "Checking: " + url;
+            urlResult.appendChild(section);
 
-        let result;
+            try {
+                const response = await fetch("/analyze-url", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ url: url })
+                });
 
-        try {
-            result = await response.json();
-        } catch (error) {
-            urlResult.textContent =
-                "Invalid response from server. Please try again.";
-            return;
+                const result = await response.json();
+
+                section.replaceChildren();
+
+                const heading = document.createElement("h3");
+                heading.textContent = "Analysis Result: " + url;
+                section.appendChild(heading);
+
+                if (!response.ok) {
+                    const error = document.createElement("p");
+                    error.textContent =
+                        result.error || "Unable to check this URL.";
+                    section.appendChild(error);
+                    continue;
+                }
+
+                const score = document.createElement("p");
+                score.textContent =
+                    "Risk score: " + result.risk_score + " / 100";
+                section.appendChild(score);
+
+                const level = document.createElement("p");
+                level.textContent = "Risk level: " + result.risk_level;
+                section.appendChild(level);
+
+                const message = document.createElement("p");
+                message.textContent = result.message || "";
+                section.appendChild(message);
+
+                const indicators = result.detected_indicators || [];
+
+                const warningHeading = document.createElement("h4");
+                warningHeading.textContent = "Detected Warning Indicators";
+                section.appendChild(warningHeading);
+
+                if (indicators.length > 0) {
+                    const list = document.createElement("ul");
+
+                    indicators.forEach(function(indicator) {
+                        const item = document.createElement("li");
+                        item.textContent =
+                            indicator.category + ": " +
+                            indicator.matched_value;
+                        list.appendChild(item);
+                    });
+
+                    section.appendChild(list);
+                } else {
+                    const none = document.createElement("p");
+                    none.textContent =
+                        "No known suspicious URL indicators detected.";
+                    section.appendChild(none);
+                }
+
+                const advice = document.createElement("p");
+                advice.textContent =
+                    "Safety advice: Risk scores are indicators, not guarantees. " +
+                    "Verify the website before sharing personal information.";
+                section.appendChild(advice);
+
+            } catch (error) {
+                section.textContent =
+                    "Could not analyze " + url + ". Please try again.";
+                console.error(error);
+            }
         }
 
-        if (!response.ok) {
-            urlResult.textContent =
-                result.error || "Unable to check URL.";
-            return;
-        }
-
-        // Display analysis result
-        urlResult.replaceChildren();
-
-        const heading = document.createElement("h3");
-        heading.textContent = "Analysis Result";
-        urlResult.appendChild(heading);
-
-        // Risk score
-        const score = document.createElement("p");
-        score.textContent =
-            "Risk score: " + result.risk_score + " / 100";
-        urlResult.appendChild(score);
-
-        // Risk level
-        const level = document.createElement("p");
-        level.textContent = "Risk level: " + result.risk_level;
-        urlResult.appendChild(level);
-
-        // Detection message
-        const message = document.createElement("p");
-        message.textContent = result.message;
-        urlResult.appendChild(message);
-
-        // Detected indicators
-        const indicators = result.detected_indicators || [];
-
-        const warningHeading = document.createElement("h4");
-        warningHeading.textContent = "Detected Warning Indicators";
-        urlResult.appendChild(warningHeading);
-
-        if (indicators.length > 0) {
-            const list = document.createElement("ul");
-
-            indicators.forEach(function(indicator) {
-                const item = document.createElement("li");
-                item.textContent =
-                    indicator.category + ": " +
-                    indicator.matched_value;
-                list.appendChild(item);
-            });
-
-            urlResult.appendChild(list);
-        } else {
-            const none = document.createElement("p");
-            none.textContent =
-                "No known suspicious URL indicators detected.";
-            urlResult.appendChild(none);
-        }
-
-        // Safety advice
-        const advice = document.createElement("p");
-        advice.textContent =
-            "Safety advice: Risk scores are indicators, not guarantees. " +
-            "Verify the website before sharing personal information.";
-        urlResult.appendChild(advice);
-
-    } catch (error) {
-        urlResult.textContent =
-            "Could not connect to the server. Please try again.";
-        console.error(error);
     } finally {
         checkButton.disabled = false;
         checkButton.textContent = "Check URL";
