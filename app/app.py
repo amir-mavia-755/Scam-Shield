@@ -1,6 +1,7 @@
 from flask import Flask, render_template, jsonify, request
 import re
 from app.url_detector import analyze_url as analyze_url_data
+from app.combined_detector import analyze_combined
 app = Flask(__name__)
 
 
@@ -75,7 +76,7 @@ def analyze_message():
             "error": "Message must be 5000 characters or fewer."
         }), 400
 
-    result = detect_scam_signs(message)
+    result = analyze_combined(message)
     return jsonify(result)
 
 @app.route("/analyze-url", methods=["POST"])
