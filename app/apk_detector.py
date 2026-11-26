@@ -29,6 +29,72 @@ PERMISSION_WEIGHTS = {
     "android.permission.SYSTEM_ALERT_WINDOW": 15,
     "android.permission.ACCESS_FINE_LOCATION": 10,
 }
+COMBINATION_RULES = [
+    {
+        "permissions": {
+            "android.permission.READ_SMS",
+            "android.permission.RECEIVE_SMS",
+        },
+        "bonus": 15,
+        "reason": "Can receive and read SMS messages, which could expose one-time passwords",
+    },
+    {
+        "permissions": {
+            "android.permission.READ_SMS",
+            "android.permission.SYSTEM_ALERT_WINDOW",
+        },
+        "bonus": 15,
+        "reason": "Can read SMS messages and draw over other apps, which can be used to capture codes",
+    },
+    {
+        "permissions": {
+            "android.permission.SEND_SMS",
+            "android.permission.READ_CONTACTS",
+        },
+        "bonus": 10,
+        "reason": "Can read contacts and send SMS messages, which could be used to spread scam messages",
+    },
+    {
+        "permissions": {
+            "android.permission.SEND_SMS",
+            "android.permission.READ_SMS",
+        },
+        "bonus": 10,
+        "reason": "Can read SMS messages and send texts, which could be used to intercept and relay codes",
+    },
+    {
+        "permissions": {
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            "android.permission.REQUEST_INSTALL_PACKAGES",
+        },
+        "bonus": 20,
+        "reason": "Can draw over other apps and request app installs, which could be used to trick users during installation",
+    },
+    {
+        "permissions": {
+            "android.permission.RECORD_AUDIO",
+            "android.permission.CAMERA",
+        },
+        "bonus": 5,
+        "reason": "Can record audio and use the camera, which is common in calling apps but also useful for surveillance",
+    },
+    {
+        "permissions": {
+            "android.permission.READ_CALL_LOG",
+            "android.permission.WRITE_CALL_LOG",
+        },
+        "bonus": 5,
+        "reason": "Can read and modify call history",
+    },
+    {
+        "permissions": {
+            "android.permission.REQUEST_INSTALL_PACKAGES",
+            "android.permission.MANAGE_EXTERNAL_STORAGE",
+        },
+        "bonus": 10,
+        "reason": "Can access broad storage and request app installs, which is also how legitimate app stores work",
+    },
+]
 def analyze_permissions(permissions):
     suspicious = []
 
@@ -40,11 +106,27 @@ def analyze_permissions(permissions):
             })
 
     return suspicious
+def find_combination_matches(permissions):
+    permission_set = set(permissions)
+    matches = []
+
+    for rule in COMBINATION_RULES:
+        if rule["permissions"].issubset(permission_set):
+            matches.append({
+                "permissions": sorted(rule["permissions"]),
+                "bonus": rule["bonus"],
+                "reason": rule["reason"],
+            })
+
+    return matches
 def calculate_permission_risk_score(permissions):
     score = 0
 
     for permission in permissions:
         score += PERMISSION_WEIGHTS.get(permission, 0)
+
+    for match in find_combination_matches(permissions):
+        score += match["bonus"]
 
     return min(score, 100)
 def validate_apk(file_path):
@@ -136,10 +218,15 @@ def analyze_apk(file_path):
 
     risk_level = get_permission_risk_level(risk_score)
 
+    combination_matches = find_combination_matches(
+        metadata["permissions"]
+    )
+
     return {
         "success": True,
         "metadata": metadata,
         "suspicious_permissions": suspicious_permissions,
+        "combination_matches": combination_matches,
         "risk_score": risk_score,
         "risk_level": risk_level
     }
