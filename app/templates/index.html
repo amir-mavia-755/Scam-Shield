@@ -3,375 +3,497 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ScamShield | Stay Safe Online</title>
-    <link rel="stylesheet"
-    href="{{url_for('static', filename='css/style.css')}}">
+    <title>ScamShield | Detect. Analyze. Stay Safe.</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <header>
-        <h1>ScamShield</h1>
-        <p>Your first step towards safer digital living.</p>
+    <header class="site-header">
+        <div class="navbar">
+            <a href="#home" class="brand" data-target="home" aria-label="ScamShield Home">
+                <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16 3L5 7.5V15.2C5 22.1 9.7 28.4 16 30C22.3 28.4 27 22.1 27 15.2V7.5L16 3Z" fill="rgba(56, 189, 248, 0.16)" stroke="#22D3EE" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M11.5 16.2L14.5 19.2L21 12.7" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Scam<span class="brand-accent">Shield</span></span>
+            </a>
+
+            <button
+                id="nav-toggle"
+                class="nav-toggle"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-nav"
+            >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/>
+                    <line x1="4" y1="18" x2="20" y2="18"/>
+                </svg>
+            </button>
+
+            <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+                <a href="#home" class="nav-link is-active" data-target="home">Home</a>
+                <a href="#message-check" class="nav-link" data-target="message">Message Checker</a>
+                <a href="#url-check" class="nav-link" data-target="url">URL Checker</a>
+                <a href="#apk-check" class="nav-link" data-target="apk">APK Checker</a>
+                <a href="#about" class="nav-link" data-target="about">About</a>
+            </nav>
+        </div>
     </header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#message-check">Message Checker</a>
-        <a href="#url-check">URL Checker</a>
-        <a href="#awareness">Safety Awareness</a>
-    </nav>
+    <main class="page-shell">
+        <!-- ================= HOME VIEW ================= -->
+        <section id="home" class="app-view is-active" data-view="home" aria-labelledby="hero-heading">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3L4 6.5V12.5C4 17.5 7.4 22 12 23.2C16.6 22 20 17.5 20 12.5V6.5L12 3Z"/>
+                            <path d="M9.5 12.5L11.3 14.3L15 10.6" stroke-linecap="round"/>
+                        </svg>
+                        <span>Cyber-Safety Screening Tool</span>
+                    </div>
 
-    <main id="home">
-        <h2>Think Before You Click.</h2>
-        <p>
-            Learn to recognise suspicious messages and links
-            before sharing personal information.
-        </p>
+                    <h1 id="hero-heading" class="hero-title">
+                        Detect. Analyze. <span class="hero-title-accent">Stay Safe.</span>
+                    </h1>
 
-    <section id="message-check">
-        <h2>Check a Suspicious Message</h2>
+                    <p class="hero-subtitle">
+                        Screen suspicious messages, URLs, and APK files, detect scam indicators, and get clear risk insights before you take action.
+                    </p>
 
-        <p>
-            Paste a suspicious message below to check for common scam warning signs.
-        </p>
+                    <div class="feature-grid">
+                        <button type="button" class="feature-card" data-target="message">
+                            <span class="feature-card-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    <line x1="8" y1="9" x2="16" y2="9"/>
+                                    <line x1="8" y1="13" x2="13" y2="13"/>
+                                </svg>
+                            </span>
+                            <h2 class="feature-card-title">Message Checker</h2>
+                            <p class="feature-card-desc">Scan suspicious messages for scam indicators.</p>
+                            <span class="feature-card-arrow" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </span>
+                        </button>
 
-        <form id="message-form">
-        <label for="message-input">
-            Suspicious message
-        </label>
+                        <button type="button" class="feature-card" data-target="url">
+                            <span class="feature-card-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                </svg>
+                            </span>
+                            <h2 class="feature-card-title">URL Checker</h2>
+                            <p class="feature-card-desc">Analyze website links for potential risks.</p>
+                            <span class="feature-card-arrow" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </span>
+                        </button>
 
-        <textarea
-            id="message-input"
-            name="message"
-            rows="6"
-            maxlength="5000"
-            placeholder="Paste your suspicious SMS or message here..."
-            required
-        ></textarea>
-        <p id="character-count">0 / 5000 characters</p>
+                        <button type="button" class="feature-card" data-target="apk">
+                            <span class="feature-card-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="6" y="8" width="12" height="11" rx="2"/>
+                                    <path d="M8 8V6a4 4 0 0 1 8 0v2"/>
+                                    <line x1="9" y1="3" x2="10.5" y2="5"/>
+                                    <line x1="15" y1="3" x2="13.5" y2="5"/>
+                                    <circle cx="10" cy="13" r="1" fill="currentColor"/>
+                                    <circle cx="14" cy="13" r="1" fill="currentColor"/>
+                                </svg>
+                            </span>
+                            <h2 class="feature-card-title">APK Checker</h2>
+                            <p class="feature-card-desc">Inspect Android APK files for suspicious indicators.</p>
+                            <span class="feature-card-arrow" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
 
-        <button type="submit">
-            Analyze Message
-        </button>
-    </form>
+                <div class="hero-visual" aria-hidden="true">
+                    <svg class="hero-illustration" viewBox="0 0 380 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="screenGrad" x1="110" y1="50" x2="290" y2="195" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#0F294E"/>
+                                <stop offset="100%" stop-color="#08152B"/>
+                            </linearGradient>
+                            <linearGradient id="shieldGrad" x1="195" y1="78" x2="235" y2="165" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="100%" stop-color="#0284C7"/>
+                            </linearGradient>
+                        </defs>
+                        <ellipse cx="205" cy="242" rx="135" ry="20" fill="rgba(34, 211, 238, 0.14)"/>
+                        <rect x="115" y="48" width="190" height="132" rx="12" fill="url(#screenGrad)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2"/>
+                        <path d="M100 184H320L338 214C341 219 337 224 331 224H89C83 224 79 219 82 214L100 184Z" fill="#132544" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <rect x="175" y="198" width="70" height="8" rx="4" fill="#1E3A66"/>
+                        <path d="M210 74L168 91V120C168 147 186 168 210 175C234 168 252 147 252 120V91L210 74Z" fill="url(#shieldGrad)"/>
+                        <path d="M194 123L206 135L228 112" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g>
+                            <rect x="38" y="64" width="84" height="58" rx="10" fill="#102244" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5"/>
+                            <path d="M52 80L80 99L108 80" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="52" y="78" width="56" height="34" rx="4" stroke="#38BDF8" stroke-width="2"/>
+                            <circle cx="116" cy="116" r="11" fill="#EF4444"/>
+                            <path d="M116 111V117M116 120.5H116.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <g>
+                            <rect x="76" y="162" width="66" height="64" rx="10" fill="#0F2A4D" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1.5"/>
+                            <text x="109" y="213" text-anchor="middle" fill="#E0F2FE" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">APK</text>
+                            <rect x="96" y="176" width="26" height="20" rx="4" fill="#22D3EE" fill-opacity="0.25" stroke="#22D3EE" stroke-width="1.6"/>
+                        </g>
+                        <g>
+                            <rect x="276" y="128" width="76" height="56" rx="10" fill="#102244" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5"/>
+                            <path d="M303 158L310 151M316 145L323 138M306 145H318" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="344" cy="176" r="11" fill="#EF4444"/>
+                            <path d="M344 171V177M344 180.5H344.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
 
-    <div
-        id="message-result"
-        role="status"
-        aria-live="polite"
-    ></div>
-    </section>
+            <div class="trust-strip">
+                <div class="trust-item">
+                    <span class="trust-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3 class="trust-title">Quick Analysis</h3>
+                        <p class="trust-desc">Get results in seconds.</p>
+                    </div>
+                </div>
 
-        <section id="awareness">
-            <h2>Cyber Safety Awareness</h2>
-            <p>Learn how to recognise and respond to online scams.</p>
+                <div class="trust-item">
+                    <span class="trust-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="7"/>
+                            <circle cx="12" cy="12" r="2.5"/>
+                            <line x1="12" y1="2" x2="12" y2="5"/>
+                            <line x1="12" y1="19" x2="12" y2="22"/>
+                            <line x1="2" y1="12" x2="5" y2="12"/>
+                            <line x1="19" y1="12" x2="22" y2="12"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3 class="trust-title">Risk Detection</h3>
+                        <p class="trust-desc">Identify scam indicators.</p>
+                    </div>
+                </div>
+
+                <div class="trust-item">
+                    <span class="trust-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3L4 6.5V12.5C4 17.5 7.4 22 12 23.2C16.6 22 20 17.5 20 12.5V6.5L12 3Z"/>
+                            <path d="M9.5 12.5L11.3 14.3L15 10.6"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3 class="trust-title">Safety Guidance</h3>
+                        <p class="trust-desc">Learn what to do next.</p>
+                    </div>
+                </div>
+            </div>
         </section>
-    <section id="url-check">
-    <h2>URL Safety Checker</h2>
-    <p>Check suspicious website links before visiting them.</p>
 
-    <form id="url-form">
-        <label for="url-input">Enter website URL:</label>
+        <!-- ================= MESSAGE CHECKER VIEW ================= -->
+        <section id="message-check" class="app-view" data-view="message" hidden>
+            <div class="panel-card">
+                <div class="scanner-header">
+                    <span class="scanner-header-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            <line x1="8" y1="9" x2="16" y2="9"/>
+                            <line x1="8" y1="13" x2="13" y2="13"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h2>Message Checker</h2>
+                        <p class="panel-lead">
+                            Paste a suspicious message, such as an SMS, email, or chat text, to analyze it for potential scam indicators and embedded links.
+                        </p>
+                    </div>
+                </div>
 
-        <textarea
-    id="url-input"
-    name="urls"
-    rows="5"
-    placeholder="Enter one URL per line&#10;https://example.com&#10;https://www.wikipedia.org"
-    required
-></textarea>
+                <div class="scanner-layout">
+                    <form id="message-form" class="scanner-form">
+                        <label for="message-input" class="scanner-label">Suspicious message</label>
+                        <div class="textarea-wrap">
+                            <textarea
+                                id="message-input"
+                                class="scanner-textarea scanner-textarea--counted"
+                                name="message"
+                                rows="7"
+                                maxlength="5000"
+                                placeholder="Paste the message here..."
+                                required
+                            ></textarea>
+                            <p id="character-count" class="char-counter">0 / 5000 characters</p>
+                        </div>
 
-        <button type="submit">Check URL</button>
-    </form>
+                        <div class="form-actions">
+                            <button id="message-submit" type="submit" class="btn btn-primary">Analyze Message</button>
+                            <button id="message-clear" type="button" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </form>
 
-    <div
-    id="url-result"
-    role="status"
-    aria-live="polite"
-></div>
-</section>
-</main>
+                    <aside class="scanner-aside">
+                        <div class="aside-graphic" aria-hidden="true">
+                            <svg viewBox="0 0 180 110" fill="none">
+                                <rect x="26" y="20" width="110" height="72" rx="12" fill="#0F294E" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2"/>
+                                <path d="M36 32L81 62L126 32" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="136" cy="78" r="18" fill="#EF4444"/>
+                                <path d="M136 69V79M136 85H136.01" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
 
-    <footer>
+                        <div class="examples-card">
+                            <h3>Examples to try</h3>
+                            <div class="examples-list">
+                                <button type="button" class="example-btn" data-example-key="bank">Fake bank account warning</button>
+                                <button type="button" class="example-btn" data-example-key="kyc">KYC verification message</button>
+                                <button type="button" class="example-btn" data-example-key="lottery">Lottery or prize claim</button>
+                                <button type="button" class="example-btn" data-example-key="job">Job offer scam</button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+
+                <div id="message-result" class="result-area" role="status" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- ================= URL CHECKER VIEW ================= -->
+        <section id="url-check" class="app-view" data-view="url" hidden>
+            <div class="panel-card">
+                <div class="scanner-header">
+                    <span class="scanner-header-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h2>URL Checker</h2>
+                        <p class="panel-lead">
+                            Enter one or more website links (one per line) to analyze them for potential phishing, spoofing, or suspicious URL patterns.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="scanner-layout">
+                    <form id="url-form" class="scanner-form">
+                        <label for="url-input" class="scanner-label">Website URL(s)</label>
+                        <textarea
+                            id="url-input"
+                            class="scanner-textarea"
+                            name="urls"
+                            rows="5"
+                            placeholder="Enter one URL per line&#10;https://example.com&#10;http://192.168.1.10/login"
+                            required
+                        ></textarea>
+
+                        <div class="form-actions">
+                            <button id="url-submit" type="submit" class="btn btn-primary">Analyze URL</button>
+                            <button id="url-clear" type="button" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </form>
+
+                    <aside class="scanner-aside">
+                        <div class="aside-graphic" aria-hidden="true">
+                            <svg viewBox="0 0 180 110" fill="none">
+                                <rect x="20" y="18" width="122" height="76" rx="10" fill="#0F294E" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2"/>
+                                <line x1="20" y1="38" x2="142" y2="38" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
+                                <text x="42" y="69" fill="#38BDF8" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">https://</text>
+                                <circle cx="140" cy="78" r="18" fill="#EF4444"/>
+                                <path d="M140 69V79M140 85H140.01" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="tips-card">
+                            <h3>What URL Checker inspects</h3>
+                            <ul class="tips-list">
+                                <li>Raw IP addresses used instead of domain names</li>
+                                <li>Unencrypted <code>http://</code> links and URL shorteners</li>
+                                <li>Possible brand impersonation in domain labels</li>
+                                <li>Links are analyzed safely without visiting them</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+
+                <div id="url-result" class="result-area" role="status" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- ================= APK CHECKER VIEW ================= -->
+        <section id="apk-check" class="app-view" data-view="apk" hidden>
+            <div class="panel-card">
+                <div class="scanner-header">
+                    <span class="scanner-header-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="6" y="8" width="12" height="11" rx="2"/>
+                            <path d="M8 8V6a4 4 0 0 1 8 0v2"/>
+                            <line x1="9" y1="3" x2="10.5" y2="5"/>
+                            <line x1="15" y1="3" x2="13.5" y2="5"/>
+                            <circle cx="10" cy="13" r="1" fill="currentColor"/>
+                            <circle cx="14" cy="13" r="1" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h2>APK Checker</h2>
+                        <p class="panel-lead">
+                            Upload an Android APK file to inspect it safely using static analysis for suspicious permissions and risky permission combinations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="scanner-layout">
+                    <form id="apk-form" class="scanner-form">
+                        <input id="apk-file-input" type="file" accept=".apk" hidden>
+
+                        <div
+                            id="apk-dropzone"
+                            class="apk-dropzone"
+                            role="button"
+                            tabindex="0"
+                            aria-label="Drag and drop an APK file here or press Enter to browse"
+                        >
+                            <span class="apk-dropzone-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </span>
+                            <p class="apk-dropzone-title">
+                                Drag and drop an APK file here, or <span class="apk-dropzone-link">click to browse</span>
+                            </p>
+                            <p class="apk-dropzone-meta">Supported format: .apk | Max size: 100 MB</p>
+                        </div>
+
+                        <div id="apk-file-info" class="apk-file-info" hidden>
+                            <div class="apk-file-details">
+                                <p id="apk-file-name" class="apk-file-name"></p>
+                                <p id="apk-file-size" class="apk-file-size"></p>
+                            </div>
+                            <button id="apk-remove-file" type="button" class="btn btn-secondary btn-sm">Remove</button>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="apk-submit" type="submit" class="btn btn-primary">Scan APK</button>
+                            <button id="apk-clear" type="button" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </form>
+
+                    <aside class="scanner-aside">
+                        <div class="aside-graphic" aria-hidden="true">
+                            <svg viewBox="0 0 180 110" fill="none">
+                                <rect x="44" y="16" width="66" height="78" rx="10" fill="#0F294E" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="2"/>
+                                <text x="77" y="72" text-anchor="middle" fill="#E0F2FE" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">APK</text>
+                                <circle cx="122" cy="70" r="18" fill="#08152B" stroke="#38BDF8" stroke-width="2.4"/>
+                                <line x1="135" y1="83" x2="148" y2="96" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="tips-card">
+                            <h3>Safe Static Analysis</h3>
+                            <ul class="tips-list">
+                                <li>Inspects manifest metadata and declared permissions</li>
+                                <li>Flags risky permission pairs (e.g., SMS + overlay)</li>
+                                <li>Uploaded APKs are never installed or executed</li>
+                                <li>Temporary files are deleted right after analysis</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+
+                <div id="apk-result" class="result-area" role="status" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT & AWARENESS VIEW ================= -->
+        <section id="about" class="app-view" data-view="about" hidden>
+            <div class="panel-card">
+                <div class="about-hero">
+                    <div class="about-emblem" aria-hidden="true">
+                        <svg width="54" height="54" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 3L5 7.5V15.2C5 22.1 9.7 28.4 16 30C22.3 28.4 27 22.1 27 15.2V7.5L16 3Z" fill="rgba(56, 189, 248, 0.25)" stroke="#22D3EE" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M11.5 16.2L14.5 19.2L21 12.7" stroke="#F8FAFC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>About <span>ScamShield</span></h2>
+                        <p>
+                            ScamShield is a cyber-safety screening platform built to help students and everyday users recognize phishing messages, deceptive links, digital arrest scams, and risky Android APK permissions before taking action.
+                        </p>
+                    </div>
+                </div>
+
+                <h3 class="awareness-heading">Cyber Safety Awareness Centre</h3>
+                <div class="awareness-grid">
+                    <article class="awareness-card">
+                        <h3>Phishing Messages</h3>
+                        <p>
+                            Scammers create fake urgency ("account suspended", "claim prize now") to push you into clicking links before thinking. Always pause and verify via the organization's official app or website.
+                        </p>
+                    </article>
+
+                    <article class="awareness-card">
+                        <h3>Digital Arrest Scams</h3>
+                        <p>
+                            Fraudsters impersonate police, customs, or cyber-crime officials on calls or video chats, claiming legal trouble and demanding immediate money transfers. Real agencies never conduct "digital arrests" or demand payment over calls.
+                        </p>
+                    </article>
+
+                    <article class="awareness-card">
+                        <h3>OTP &amp; Password Theft</h3>
+                        <p>
+                            Never share one-time passwords (OTPs), UPI PINs, banking passwords, or card CVVs with anyone—even callers claiming to be bank support or customer care.
+                        </p>
+                    </article>
+
+                    <article class="awareness-card">
+                        <h3>Suspicious URLs &amp; Spoofing</h3>
+                        <p>
+                            Watch for raw IP links, unencrypted <code>http://</code> pages, shortened URLs hiding destinations, or lookalike brand domains. Check the exact domain carefully before logging in.
+                        </p>
+                    </article>
+
+                    <article class="awareness-card">
+                        <h3>Malicious Applications (APKs)</h3>
+                        <p>
+                            Avoid installing <code>.apk</code> files shared over SMS, WhatsApp, or unknown sites. Malicious apps often request SMS reading, call logs, screen overlays, or package-install permissions to steal codes.
+                        </p>
+                    </article>
+
+                    <article class="awareness-card">
+                        <h3>Limitations &amp; Best Practices</h3>
+                        <p>
+                            ScamShield uses explainable, rule-based checks. Risk scores are heuristic indicators—not a guarantee of safety or proof of malice. Keep 2FA enabled and verify unexpected requests independently.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
         <p>ScamShield — Stay Alert. Stay Safe.</p>
-        <p>Risk assessments are indicators, not guarantees.</p>
+        <p>Risk assessments are heuristic indicators, not guarantees.</p>
     </footer>
-    <script>
-    const messageForm = document.getElementById("message-form");
-    const messageInput = document.getElementById("message-input");
-    const characterCount = document.getElementById("character-count");
 
-    messageInput.addEventListener("input", function() {
-    characterCount.textContent =
-        messageInput.value.length + " / 5000 characters";
-    });
-    const messageResult = document.getElementById("message-result");
-
-    messageForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const message = messageInput.value.trim();
-
-    if (!message) {
-        messageResult.textContent = "Please enter a message to analyze.";
-        return;
-    }
-
-    messageResult.textContent = "Analyzing message...";
-    const messageButton = messageForm.querySelector("button");
-messageButton.disabled = true;
-messageButton.textContent = "Analyzing...";
-
-    try {
-        const response = await fetch("/analyze-message", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ message: message })
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            messageResult.textContent =
-                result.error || "Unable to analyze this message.";
-            return;
-        }
-
-        messageResult.replaceChildren();
-
-const heading = document.createElement("h3");
-heading.textContent = "Analysis Result";
-messageResult.appendChild(heading);
-
-// Overall risk score and level
-const risk = document.createElement("p");
-risk.textContent =
-    "Risk score: " + result.overall_risk_score + " / 100";
-messageResult.appendChild(risk);
-
-const level = document.createElement("p");
-level.textContent =
-    "Risk level: " + result.overall_risk_level;
-messageResult.appendChild(level);
-
-// Combined warning indicators
-const signs = document.createElement("h4");
-signs.textContent = "Detected Warning Indicators";
-messageResult.appendChild(signs);
-
-const indicators = result.combined_indicators || [];
-
-if (indicators.length > 0) {
-    const list = document.createElement("ul");
-
-    indicators.forEach(function(indicator) {
-        const item = document.createElement("li");
-
-        const matched =
-            indicator.matched_phrase ||
-            indicator.matched_value ||
-            "No matched value provided";
-
-        item.textContent =
-            indicator.category + ": " + matched;
-
-        list.appendChild(item);
-    });
-
-    messageResult.appendChild(list);
-} else {
-    const none = document.createElement("p");
-    none.textContent = "No known suspicious indicators detected.";
-    messageResult.appendChild(none);
-}
-
-// Extracted URLs
-const urlHeading = document.createElement("h4");
-urlHeading.textContent = "Extracted URLs";
-messageResult.appendChild(urlHeading);
-
-const extractedUrls = result.extracted_urls || [];
-
-if (extractedUrls.length > 0) {
-    extractedUrls.forEach(function(url) {
-        const item = document.createElement("p");
-        item.textContent = url;
-        messageResult.appendChild(item);
-    });
-} else {
-    const none = document.createElement("p");
-    none.textContent = "No URLs found in this message.";
-    messageResult.appendChild(none);
-}
-
-// Individual URL analysis
-const analysisHeading = document.createElement("h4");
-analysisHeading.textContent = "Individual URL Analysis";
-messageResult.appendChild(analysisHeading);
-
-const urlAnalyses = result.url_analysis || [];
-
-if (urlAnalyses.length > 0) {
-    urlAnalyses.forEach(function(urlResult) {
-        const details = document.createElement("div");
-
-        const urlName = document.createElement("p");
-        urlName.textContent = "URL: " + urlResult.url;
-        details.appendChild(urlName);
-
-        const urlRisk = document.createElement("p");
-        urlRisk.textContent =
-            "Risk score: " + urlResult.risk_score +
-            " / 100 | Risk level: " + urlResult.risk_level;
-        details.appendChild(urlRisk);
-
-        const urlIndicators = urlResult.detected_indicators || [];
-
-        const warning = document.createElement("p");
-        warning.textContent = urlIndicators.length
-            ? "Indicators: " + urlIndicators.map(function(indicator) {
-                return indicator.category + " (" +
-                    indicator.matched_value + ")";
-            }).join(", ")
-            : "No known suspicious URL indicators detected.";
-
-        details.appendChild(warning);
-        messageResult.appendChild(details);
-    });
-} else {
-    const none = document.createElement("p");
-    none.textContent = "No individual URLs to analyze.";
-    messageResult.appendChild(none);
-}
-
-// Safety advice
-const advice = document.createElement("p");
-advice.textContent =
-    "Safety advice: Risk scores are indicators, not guarantees. " +
-    "Stay cautious and verify the sender before taking action.";
-messageResult.appendChild(advice);
-
-        } catch (error) {
-        messageResult.textContent =
-            "Could not connect to the server. Please try again.";
-        console.error(error);
-        }
-        finally {
-    messageButton.disabled = false;
-    messageButton.textContent = "Analyze Message";
-}
-});
-const urlForm = document.getElementById("url-form");
-const urlInput = document.getElementById("url-input");
-const urlResult = document.getElementById("url-result");
-
-urlForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const urls = urlInput.value
-        .split(/\r?\n/)
-        .map(url => url.trim())
-        .filter(url => url.length > 0);
-
-    urlResult.replaceChildren();
-
-    if (urls.length === 0) {
-        urlResult.textContent = "Please enter at least one URL.";
-        return;
-    }
-
-    const checkButton = urlForm.querySelector("button");
-    checkButton.disabled = true;
-    checkButton.textContent = "Analyzing...";
-
-    try {
-        for (const url of urls) {
-            const section = document.createElement("div");
-            section.textContent = "Checking: " + url;
-            urlResult.appendChild(section);
-
-            try {
-                const response = await fetch("/analyze-url", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({ url: url })
-                });
-
-                const result = await response.json();
-
-                section.replaceChildren();
-
-                const heading = document.createElement("h3");
-                heading.textContent = "Analysis Result: " + url;
-                section.appendChild(heading);
-
-                if (!response.ok) {
-                    const error = document.createElement("p");
-                    error.textContent =
-                        result.error || "Unable to check this URL.";
-                    section.appendChild(error);
-                    continue;
-                }
-
-                const score = document.createElement("p");
-                score.textContent =
-                    "Risk score: " + result.risk_score + " / 100";
-                section.appendChild(score);
-
-                const level = document.createElement("p");
-                level.textContent = "Risk level: " + result.risk_level;
-                section.appendChild(level);
-
-                const message = document.createElement("p");
-                message.textContent = result.message || "";
-                section.appendChild(message);
-
-                const indicators = result.detected_indicators || [];
-
-                const warningHeading = document.createElement("h4");
-                warningHeading.textContent = "Detected Warning Indicators";
-                section.appendChild(warningHeading);
-
-                if (indicators.length > 0) {
-                    const list = document.createElement("ul");
-
-                    indicators.forEach(function(indicator) {
-                        const item = document.createElement("li");
-                        item.textContent =
-                            indicator.category + ": " +
-                            indicator.matched_value;
-                        list.appendChild(item);
-                    });
-
-                    section.appendChild(list);
-                } else {
-                    const none = document.createElement("p");
-                    none.textContent =
-                        "No known suspicious URL indicators detected.";
-                    section.appendChild(none);
-                }
-
-                const advice = document.createElement("p");
-                advice.textContent =
-                    "Safety advice: Risk scores are indicators, not guarantees. " +
-                    "Verify the website before sharing personal information.";
-                section.appendChild(advice);
-
-            } catch (error) {
-                section.textContent =
-                    "Could not analyze " + url + ". Please try again.";
-                console.error(error);
-            }
-        }
-
-    } finally {
-        checkButton.disabled = false;
-        checkButton.textContent = "Check URL";
-    }
-});
-</script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
