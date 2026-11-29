@@ -72,12 +72,13 @@
     <form id="url-form">
         <label for="url-input">Enter website URL:</label>
 
-        <input
-            type="url"
-            id="url-input"
-            placeholder="https://example.com"
-            required
-        >
+        <textarea
+    id="url-input"
+    name="urls"
+    rows="5"
+    placeholder="Enter one URL per line&#10;https://example.com&#10;https://www.wikipedia.org"
+    required
+></textarea>
 
         <button type="submit">Check URL</button>
     </form>
@@ -139,25 +140,117 @@ messageButton.textContent = "Analyzing...";
 
         messageResult.replaceChildren();
 
-        const heading = document.createElement("h3");
-        heading.textContent = "Analysis Result";
-        messageResult.appendChild(heading);
+const heading = document.createElement("h3");
+heading.textContent = "Analysis Result";
+messageResult.appendChild(heading);
 
-        const risk = document.createElement("p");
-        risk.textContent = "Risk level: " + (result.risk || "Unknown");
-        messageResult.appendChild(risk);
+// Overall risk score and level
+const risk = document.createElement("p");
+risk.textContent =
+    "Risk score: " + result.overall_risk_score + " / 100";
+messageResult.appendChild(risk);
 
-        const signs = document.createElement("p");
-        signs.textContent = "Warning signs: " +
-            ((result.warning_signs || []).length
-            ? result.warning_signs.join(", ")
-            : "None detected");
-        messageResult.appendChild(signs);
+const level = document.createElement("p");
+level.textContent =
+    "Risk level: " + result.overall_risk_level;
+messageResult.appendChild(level);
 
-        const advice = document.createElement("p");
-        advice.textContent = "Safety advice: " +
-            (result.advice || "Stay cautious and verify the sender.");
-        messageResult.appendChild(advice);
+// Combined warning indicators
+const signs = document.createElement("h4");
+signs.textContent = "Detected Warning Indicators";
+messageResult.appendChild(signs);
+
+const indicators = result.combined_indicators || [];
+
+if (indicators.length > 0) {
+    const list = document.createElement("ul");
+
+    indicators.forEach(function(indicator) {
+        const item = document.createElement("li");
+
+        const matched =
+            indicator.matched_phrase ||
+            indicator.matched_value ||
+            "No matched value provided";
+
+        item.textContent =
+            indicator.category + ": " + matched;
+
+        list.appendChild(item);
+    });
+
+    messageResult.appendChild(list);
+} else {
+    const none = document.createElement("p");
+    none.textContent = "No known suspicious indicators detected.";
+    messageResult.appendChild(none);
+}
+
+// Extracted URLs
+const urlHeading = document.createElement("h4");
+urlHeading.textContent = "Extracted URLs";
+messageResult.appendChild(urlHeading);
+
+const extractedUrls = result.extracted_urls || [];
+
+if (extractedUrls.length > 0) {
+    extractedUrls.forEach(function(url) {
+        const item = document.createElement("p");
+        item.textContent = url;
+        messageResult.appendChild(item);
+    });
+} else {
+    const none = document.createElement("p");
+    none.textContent = "No URLs found in this message.";
+    messageResult.appendChild(none);
+}
+
+// Individual URL analysis
+const analysisHeading = document.createElement("h4");
+analysisHeading.textContent = "Individual URL Analysis";
+messageResult.appendChild(analysisHeading);
+
+const urlAnalyses = result.url_analysis || [];
+
+if (urlAnalyses.length > 0) {
+    urlAnalyses.forEach(function(urlResult) {
+        const details = document.createElement("div");
+
+        const urlName = document.createElement("p");
+        urlName.textContent = "URL: " + urlResult.url;
+        details.appendChild(urlName);
+
+        const urlRisk = document.createElement("p");
+        urlRisk.textContent =
+            "Risk score: " + urlResult.risk_score +
+            " / 100 | Risk level: " + urlResult.risk_level;
+        details.appendChild(urlRisk);
+
+        const urlIndicators = urlResult.detected_indicators || [];
+
+        const warning = document.createElement("p");
+        warning.textContent = urlIndicators.length
+            ? "Indicators: " + urlIndicators.map(function(indicator) {
+                return indicator.category + " (" +
+                    indicator.matched_value + ")";
+            }).join(", ")
+            : "No known suspicious URL indicators detected.";
+
+        details.appendChild(warning);
+        messageResult.appendChild(details);
+    });
+} else {
+    const none = document.createElement("p");
+    none.textContent = "No individual URLs to analyze.";
+    messageResult.appendChild(none);
+}
+
+// Safety advice
+const advice = document.createElement("p");
+advice.textContent =
+    "Safety advice: Risk scores are indicators, not guarantees. " +
+    "Stay cautious and verify the sender before taking action.";
+messageResult.appendChild(advice);
 
         } catch (error) {
         messageResult.textContent =
@@ -176,74 +269,108 @@ const urlResult = document.getElementById("url-result");
 urlForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const url = urlInput.value.trim();
+    const urls = urlInput.value
+        .split(/\r?\n/)
+        .map(url => url.trim())
+        .filter(url => url.length > 0);
 
-    urlResult.textContent = "Checking URL...";
+    urlResult.replaceChildren();
+
+    if (urls.length === 0) {
+        urlResult.textContent = "Please enter at least one URL.";
+        return;
+    }
+
     const checkButton = urlForm.querySelector("button");
-
-checkButton.disabled = true;
-checkButton.textContent = "Analyzing...";
+    checkButton.disabled = true;
+    checkButton.textContent = "Analyzing...";
 
     try {
-        const response = await fetch("/analyze-url", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ url: url })
-        });
+        for (const url of urls) {
+            const section = document.createElement("div");
+            section.textContent = "Checking: " + url;
+            urlResult.appendChild(section);
 
-        let result;
+            try {
+                const response = await fetch("/analyze-url", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ url: url })
+                });
 
-try {
-    result = await response.json();
-} catch (error) {
-    urlResult.textContent =
-        "Invalid response from server. Please try again.";
-    return;
-}
+                const result = await response.json();
 
-        if (!response.ok) {
-            urlResult.textContent = result.error || "Unable to check URL.";
-            return;
+                section.replaceChildren();
+
+                const heading = document.createElement("h3");
+                heading.textContent = "Analysis Result: " + url;
+                section.appendChild(heading);
+
+                if (!response.ok) {
+                    const error = document.createElement("p");
+                    error.textContent =
+                        result.error || "Unable to check this URL.";
+                    section.appendChild(error);
+                    continue;
+                }
+
+                const score = document.createElement("p");
+                score.textContent =
+                    "Risk score: " + result.risk_score + " / 100";
+                section.appendChild(score);
+
+                const level = document.createElement("p");
+                level.textContent = "Risk level: " + result.risk_level;
+                section.appendChild(level);
+
+                const message = document.createElement("p");
+                message.textContent = result.message || "";
+                section.appendChild(message);
+
+                const indicators = result.detected_indicators || [];
+
+                const warningHeading = document.createElement("h4");
+                warningHeading.textContent = "Detected Warning Indicators";
+                section.appendChild(warningHeading);
+
+                if (indicators.length > 0) {
+                    const list = document.createElement("ul");
+
+                    indicators.forEach(function(indicator) {
+                        const item = document.createElement("li");
+                        item.textContent =
+                            indicator.category + ": " +
+                            indicator.matched_value;
+                        list.appendChild(item);
+                    });
+
+                    section.appendChild(list);
+                } else {
+                    const none = document.createElement("p");
+                    none.textContent =
+                        "No known suspicious URL indicators detected.";
+                    section.appendChild(none);
+                }
+
+                const advice = document.createElement("p");
+                advice.textContent =
+                    "Safety advice: Risk scores are indicators, not guarantees. " +
+                    "Verify the website before sharing personal information.";
+                section.appendChild(advice);
+
+            } catch (error) {
+                section.textContent =
+                    "Could not analyze " + url + ". Please try again.";
+                console.error(error);
+            }
         }
 
-        urlResult.textContent = "";
-
-        const heading = document.createElement("h3");
-        heading.textContent = "Result: " + result.status;
-        if (result.status === "Suspicious") {
-    heading.style.color = "#ff5c5c";
-} else {
-    heading.style.color = "#4ade80";
-}
-        urlResult.appendChild(heading);
-
-        const message = document.createElement("p");
-        message.textContent = result.message;
-        urlResult.appendChild(message);
-
-        if ((result.warnings || []).length > 0) {
-            const list = document.createElement("ul");
-
-            result.warnings.forEach(function(warning) {
-                const item = document.createElement("li");
-                item.textContent = warning;
-                list.appendChild(item);
-            });
-
-            urlResult.appendChild(list);
-        }
-
-    } catch (error) {
-        urlResult.textContent =
-            "Could not connect to the server. Please try again.";
-        console.error(error);
+    } finally {
+        checkButton.disabled = false;
+        checkButton.textContent = "Check URL";
     }
-    finally {
-    checkButton.disabled = false;
-    checkButton.textContent = "Check URL";
-}
 });
 </script>
 </body>
