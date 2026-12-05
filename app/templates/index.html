@@ -4,9 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ScamShield | Detect. Analyze. Stay Safe.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/interactive.css') }}">
 </head>
 <body>
+    <canvas id="threat-grid" class="threat-grid" aria-hidden="true"></canvas>
+    <div class="reticle" aria-hidden="true"><span class="reticle-dot"></span><span class="reticle-label"></span></div>
+
     <header class="site-header">
         <div class="navbar">
             <a href="#home" class="brand" data-target="home" aria-label="ScamShield Home">
@@ -38,13 +45,14 @@
                 <a href="#url-check" class="nav-link" data-target="url">URL Checker</a>
                 <a href="#apk-check" class="nav-link" data-target="apk">APK Checker</a>
                 <a href="#about" class="nav-link" data-target="about">About</a>
+                <a href="#developers" class="nav-link" data-target="developers">Developers</a>
             </nav>
         </div>
     </header>
 
     <main class="page-shell">
         <!-- ================= HOME VIEW ================= -->
-        <section id="home" class="app-view is-active" data-view="home" aria-labelledby="hero-heading">
+        <section id="home" class="app-view" data-view="home" aria-labelledby="hero-heading">
             <div class="hero-grid">
                 <div>
                     <div class="hero-badge">
@@ -55,7 +63,7 @@
                         <span>Cyber-Safety Screening Tool</span>
                     </div>
 
-                    <h1 id="hero-heading" class="hero-title">
+                    <h1 id="hero-heading" class="hero-title" data-scramble>
                         Detect. Analyze. <span class="hero-title-accent">Stay Safe.</span>
                     </h1>
 
@@ -64,7 +72,7 @@
                     </p>
 
                     <div class="feature-grid">
-                        <button type="button" class="feature-card" data-target="message">
+                        <button type="button" class="feature-card" data-target="message" data-tilt data-cursor="Scan">
                             <span class="feature-card-icon" aria-hidden="true">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
@@ -82,7 +90,7 @@
                             </span>
                         </button>
 
-                        <button type="button" class="feature-card" data-target="url">
+                        <button type="button" class="feature-card" data-target="url" data-tilt data-cursor="Scan">
                             <span class="feature-card-icon" aria-hidden="true">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
@@ -99,7 +107,7 @@
                             </span>
                         </button>
 
-                        <button type="button" class="feature-card" data-target="apk">
+                        <button type="button" class="feature-card" data-target="apk" data-tilt data-cursor="Scan">
                             <span class="feature-card-icon" aria-hidden="true">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="6" y="8" width="12" height="11" rx="2"/>
@@ -122,48 +130,75 @@
                     </div>
                 </div>
 
-                <div class="hero-visual" aria-hidden="true">
-                    <svg class="hero-illustration" viewBox="0 0 380 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="screenGrad" x1="110" y1="50" x2="290" y2="195" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#0F294E"/>
-                                <stop offset="100%" stop-color="#08152B"/>
-                            </linearGradient>
-                            <linearGradient id="shieldGrad" x1="195" y1="78" x2="235" y2="165" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#38BDF8"/>
-                                <stop offset="100%" stop-color="#0284C7"/>
-                            </linearGradient>
-                        </defs>
-                        <ellipse cx="205" cy="242" rx="135" ry="20" fill="rgba(34, 211, 238, 0.14)"/>
-                        <rect x="115" y="48" width="190" height="132" rx="12" fill="url(#screenGrad)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2"/>
-                        <path d="M100 184H320L338 214C341 219 337 224 331 224H89C83 224 79 219 82 214L100 184Z" fill="#132544" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
-                        <rect x="175" y="198" width="70" height="8" rx="4" fill="#1E3A66"/>
-                        <path d="M210 74L168 91V120C168 147 186 168 210 175C234 168 252 147 252 120V91L210 74Z" fill="url(#shieldGrad)"/>
-                        <path d="M194 123L206 135L228 112" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                        <g>
-                            <rect x="38" y="64" width="84" height="58" rx="10" fill="#102244" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5"/>
-                            <path d="M52 80L80 99L108 80" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <rect x="52" y="78" width="56" height="34" rx="4" stroke="#38BDF8" stroke-width="2"/>
-                            <circle cx="116" cy="116" r="11" fill="#EF4444"/>
-                            <path d="M116 111V117M116 120.5H116.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                        </g>
-                        <g>
-                            <rect x="76" y="162" width="66" height="64" rx="10" fill="#0F2A4D" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1.5"/>
-                            <text x="109" y="213" text-anchor="middle" fill="#E0F2FE" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">APK</text>
-                            <rect x="96" y="176" width="26" height="20" rx="4" fill="#22D3EE" fill-opacity="0.25" stroke="#22D3EE" stroke-width="1.6"/>
-                        </g>
-                        <g>
-                            <rect x="276" y="128" width="76" height="56" rx="10" fill="#102244" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5"/>
-                            <path d="M303 158L310 151M316 145L323 138M306 145H318" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
-                            <circle cx="344" cy="176" r="11" fill="#EF4444"/>
-                            <path d="M344 171V177M344 180.5H344.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                        </g>
-                    </svg>
+                <div class="hero-visual" aria-hidden="true" data-parallax>
+                    <div class="radar-scope">
+                        <svg class="radar-grid" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="scopeBg" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.18"/>
+                                    <stop offset="65%" stop-color="#08152b" stop-opacity="0.6"/>
+                                    <stop offset="100%" stop-color="#040a16" stop-opacity="0.9"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="200" cy="200" r="197" stroke="#22d3ee" stroke-opacity="0.12" stroke-width="1"/>
+                            <circle cx="200" cy="200" r="190" fill="url(#scopeBg)" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.5"/>
+                            <!-- minor ticks every 5deg, major every 30deg -->
+                            <circle cx="200" cy="200" r="184" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="6" stroke-dasharray="1 15.057"/>
+                            <circle cx="200" cy="200" r="181" stroke="#22d3ee" stroke-opacity="0.75" stroke-width="12" stroke-dasharray="1.6 93.17"/>
+                            <!-- range rings -->
+                            <circle cx="200" cy="200" r="135" stroke="#38bdf8" stroke-opacity="0.2"/>
+                            <circle cx="200" cy="200" r="90" stroke="#38bdf8" stroke-opacity="0.2" stroke-dasharray="3 5"/>
+                            <circle cx="200" cy="200" r="45" stroke="#38bdf8" stroke-opacity="0.2"/>
+                            <!-- crosshairs -->
+                            <path d="M200 22V378M22 200H378" stroke="#38bdf8" stroke-opacity="0.13"/>
+                            <path d="M74 74L326 326M326 74L74 326" stroke="#38bdf8" stroke-opacity="0.06" stroke-dasharray="2 6"/>
+                            <g class="radar-bearing" fill="#67e8f9" fill-opacity="0.65" font-size="10" text-anchor="middle">
+                                <text x="200" y="40">N</text>
+                                <text x="364" y="204">E</text>
+                                <text x="200" y="370">S</text>
+                                <text x="36" y="204">W</text>
+                            </g>
+                        </svg>
+
+                        <div class="radar-sweep"><span class="radar-beam"></span></div>
+
+                        <!-- Threat blips: --d is when (in seconds of the 4s sweep) the beam reaches them -->
+                        <span class="radar-blip radar-blip--dot" style="left:60.6%; top:10.4%; --d:0.17"></span>
+                        <span class="radar-blip radar-blip--dot" style="left:67.2%; top:53%; --d:1.11"></span>
+                        <span class="radar-blip radar-blip--dot" style="left:37.1%; top:68.4%; --d:2.39"></span>
+                        <span class="radar-blip radar-blip--dot" style="left:11.4%; top:60.4%; --d:2.83"></span>
+
+                        <span class="radar-blip radar-blip--threat" style="left:74.6%; top:32.8%; --d:0.61">
+                            <span class="radar-blip-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            </span>
+                            <span class="radar-blip-label">LINK</span>
+                        </span>
+                        <span class="radar-blip radar-blip--threat" style="left:67.5%; top:80.3%; --d:1.67">
+                            <span class="radar-blip-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/><path d="M9 8l2 2 4-4"/></svg>
+                            </span>
+                            <span class="radar-blip-label">APK</span>
+                        </span>
+                        <span class="radar-blip radar-blip--threat" style="left:23%; top:31.1%; --d:3.39">
+                            <span class="radar-blip-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/></svg>
+                            </span>
+                            <span class="radar-blip-label">SMS</span>
+                        </span>
+
+                        <div class="radar-core">
+                            <svg viewBox="0 0 32 32" fill="none">
+                                <path d="M16 3L5 7.5V15.2C5 22.1 9.7 28.4 16 30C22.3 28.4 27 22.1 27 15.2V7.5L16 3Z" fill="rgba(56, 189, 248, 0.22)" stroke="#22D3EE" stroke-width="1.6" stroke-linejoin="round"/>
+                                <path d="M11.5 16.2L14.5 19.2L21 12.7" stroke="#E0F2FE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div class="trust-strip">
-                <div class="trust-item">
+                <div class="trust-item" data-reveal>
                     <span class="trust-icon" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
@@ -175,7 +210,7 @@
                     </div>
                 </div>
 
-                <div class="trust-item">
+                <div class="trust-item" data-reveal>
                     <span class="trust-icon" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="7"/>
@@ -192,7 +227,7 @@
                     </div>
                 </div>
 
-                <div class="trust-item">
+                <div class="trust-item" data-reveal>
                     <span class="trust-icon" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 3L4 6.5V12.5C4 17.5 7.4 22 12 23.2C16.6 22 20 17.5 20 12.5V6.5L12 3Z"/>
@@ -205,10 +240,47 @@
                     </div>
                 </div>
             </div>
+                    <div class="manifesto" data-light-words>
+                <p class="mono-kicker">// the four-second rule</p>
+                <p class="manifesto-line">Don't click.</p>
+                <p class="manifesto-line">Don't share.</p>
+                <p class="manifesto-line">Don't panic.</p>
+                <p class="manifesto-line manifesto-line--accent">Check it first.</p>
+                <p class="manifesto-note">Scammers win on urgency. Every link, OTP request or "urgent" message gets a few seconds of scrutiny before you act.</p>
+            </div>
+
+            <div class="steps">
+                <p class="mono-kicker">// how a check works</p>
+                <ol class="steps-list">
+                    <li class="step" data-reveal>
+                        <span class="step-num">01</span>
+                        <h3>Paste or drop it</h3>
+                        <p>A message, a link, or an Android APK file. Nothing else is needed.</p>
+                    </li>
+                    <li class="step" data-reveal>
+                        <span class="step-num">02</span>
+                        <h3>We scan for signals</h3>
+                        <p>Urgency phrases, lookalike domains, raw IPs, risky permissions and more.</p>
+                    </li>
+                    <li class="step" data-reveal>
+                        <span class="step-num">03</span>
+                        <h3>Read the verdict</h3>
+                        <p>A 0–100 risk score, each indicator explained, and what to do next.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="cta-band" data-reveal>
+                <h2 class="cta-title">Got something <span>suspicious?</span></h2>
+                <div class="cta-actions">
+                    <button type="button" class="btn btn-primary" data-target="message" data-cursor="Go">Check a message</button>
+                    <button type="button" class="btn btn-secondary" data-target="url" data-magnetic>Check a link</button>
+                </div>
+            </div>
         </section>
 
         <!-- ================= MESSAGE CHECKER VIEW ================= -->
-        <section id="message-check" class="app-view" data-view="message" hidden>
+        <section id="message-check" class="app-view" data-view="message">
             <div class="panel-card">
                 <div class="scanner-header">
                     <span class="scanner-header-icon" aria-hidden="true">
@@ -275,7 +347,7 @@
         </section>
 
         <!-- ================= URL CHECKER VIEW ================= -->
-        <section id="url-check" class="app-view" data-view="url" hidden>
+        <section id="url-check" class="app-view" data-view="url">
             <div class="panel-card">
                 <div class="scanner-header">
                     <span class="scanner-header-icon" aria-hidden="true">
@@ -338,7 +410,7 @@
         </section>
 
         <!-- ================= APK CHECKER VIEW ================= -->
-        <section id="apk-check" class="app-view" data-view="apk" hidden>
+        <section id="apk-check" class="app-view" data-view="apk">
             <div class="panel-card">
                 <div class="scanner-header">
                     <span class="scanner-header-icon" aria-hidden="true">
@@ -424,7 +496,7 @@
         </section>
 
         <!-- ================= ABOUT & AWARENESS VIEW ================= -->
-        <section id="about" class="app-view" data-view="about" hidden>
+        <section id="about" class="app-view" data-view="about">
             <div class="panel-card">
                 <div class="about-hero">
                     <div class="about-emblem" aria-hidden="true">
@@ -487,13 +559,98 @@
                 </div>
             </div>
         </section>
+
+        <!-- ================= DEVELOPERS ================= -->
+        <section id="developers" class="app-view" data-view="developers" aria-labelledby="developers-heading">
+            <div class="panel-card">
+                <p class="mono-kicker">// the team</p>
+                <h2 id="developers-heading" class="dev-heading">Meet the <span>Developers</span></h2>
+                <p class="panel-lead">The people who built ScamShield.</p>
+
+                <div class="dev-grid">
+                    <article class="dev-card" data-reveal>
+                        {# Photo: put amir.jpg in app/static/img/team/ and replace the placeholder span below with:
+                           <span class="dev-photo-frame"><img src="{{ url_for('static', filename='img/team/amir.jpg') }}" alt="Amir Mavia"></span> #}
+                        <div class="dev-photo">
+                            <span class="dev-photo-placeholder" aria-hidden="true">
+                                <span class="dev-initials">AM</span>
+                                <span class="dev-photo-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                </span>
+                            </span>
+                        </div>
+                        <h3 class="dev-name">Amir Mavia</h3>
+                        <p class="dev-role">Backend &amp; Frontend Developer</p>
+                        <p class="dev-desc">Contributed to the development of ScamShield's backend detection modules and application interface. Worked on implementing core detection logic, integrating different components, and improving the overall functionality and usability of the application.</p>
+                    </article>
+                    <article class="dev-card" data-reveal>
+                        <div class="dev-photo">
+                            <span class="dev-photo-frame">
+                                <img src="{{ url_for('static', filename='img/team/ahmed.jpg') }}" alt="Ahmed Junaid" loading="lazy">
+                            </span>
+                        </div>
+                        <h3 class="dev-name">Ahmed Junaid</h3>
+                        <p class="dev-role">Backend &amp; Frontend Developer</p>
+                        <p class="dev-desc">Contributed to cybersecurity detection mechanisms, including suspicious keyword identification, risk analysis, and APK static analysis. Also participated in application integration, interface improvements, and ensuring that detection results are presented clearly to users.</p>
+                    </article>
+                    <article class="dev-card" data-reveal>
+                        {# Photo: put ayesha.jpg in app/static/img/team/ and replace the placeholder span below with:
+                           <span class="dev-photo-frame"><img src="{{ url_for('static', filename='img/team/ayesha.jpg') }}" alt="Ayesha Kousar"></span> #}
+                        <div class="dev-photo">
+                            <span class="dev-photo-placeholder" aria-hidden="true">
+                                <span class="dev-initials">AK</span>
+                                <span class="dev-photo-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                </span>
+                            </span>
+                        </div>
+                        <h3 class="dev-name">Ayesha Kousar</h3>
+                        <p class="dev-role">Frontend &amp; Backend Developer</p>
+                        <p class="dev-desc">Contributed to the design and development of the ScamShield user interface using HTML, CSS, and JavaScript. Also worked on Flask integration, connecting frontend components with backend detection functionality, and improving the presentation of analysis results.</p>
+                    </article>
+                    <article class="dev-card" data-reveal>
+                        {# Photo: put kajal.jpg in app/static/img/team/ and replace the placeholder span below with:
+                           <span class="dev-photo-frame"><img src="{{ url_for('static', filename='img/team/kajal.jpg') }}" alt="Kajal Kumari"></span> #}
+                        <div class="dev-photo">
+                            <span class="dev-photo-placeholder" aria-hidden="true">
+                                <span class="dev-initials">KK</span>
+                                <span class="dev-photo-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                </span>
+                            </span>
+                        </div>
+                        <h3 class="dev-name">Kajal Kumari</h3>
+                        <p class="dev-role">Backend &amp; Frontend Developer</p>
+                        <p class="dev-desc">Contributed to backend functionality, cybersecurity research, and testing of the detection modules. Also participated in frontend improvements, validating application responses, identifying issues, and ensuring consistent functionality across the system.</p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- The page loops forever, so the footer travels with the last section. -->
+            <footer class="site-footer site-footer--inline">
+                <p>ScamShield — Stay Alert. Stay Safe.</p>
+                <p>Risk assessments are heuristic indicators, not guarantees.</p>
+                <p class="loop-hint" aria-hidden="true">↓ Keep scrolling: back to the start</p>
+            </footer>
+        </section>
     </main>
 
-    <footer class="site-footer">
-        <p>ScamShield — Stay Alert. Stay Safe.</p>
-        <p>Risk assessments are heuristic indicators, not guarantees.</p>
-    </footer>
+    <!-- Analyze/scan overlay: pixel scammer face + percentage bar -->
+    <div id="scan-overlay" class="scan-overlay" role="dialog" aria-modal="true" aria-labelledby="scan-title" hidden>
+        <div class="scan-card">
+            <div class="scan-face-wrap">
+                <svg id="scan-face" class="scan-face" viewBox="0 0 160 160" shape-rendering="crispEdges" aria-hidden="true"></svg>
+            </div>
+            <p id="scan-title" class="scan-title">Analyzing</p>
+            <p class="scan-step">Starting...</p>
+            <div class="scan-progress" role="progressbar" aria-labelledby="scan-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="scan-progress-track"><span class="scan-progress-fill"></span></div>
+                <span class="scan-progress-pct">0%</span>
+            </div>
+        </div>
+    </div>
 
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/interactive.js') }}"></script>
 </body>
 </html>

@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
         url: "#url-check",
         apk: "#apk-check",
         about: "#about",
+        developers: "#developers",
     };
 
     const HASH_VIEW_MAP = {
@@ -19,6 +20,8 @@ document.addEventListener("DOMContentLoaded", function () {
         "#apk-check": "apk",
         "#about": "about",
         "#awareness": "about",
+        "#developers": "developers",
+        "#team": "developers",
     };
 
     const EXAMPLE_MESSAGES = {
@@ -32,11 +35,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const GAUGE_RADIUS = 46;
     const GAUGE_CIRCUMFERENCE = 2 * Math.PI * GAUGE_RADIUS;
 
-    const views = document.querySelectorAll(".app-view[data-view]");
+    const views = Array.from(document.querySelectorAll(".app-view[data-view]"));
     const navLinks = document.querySelectorAll(".nav-link[data-target]");
     const viewTriggers = document.querySelectorAll("[data-target]");
     const navToggle = document.getElementById("nav-toggle");
     const navMenu = document.getElementById("primary-nav");
+    const siteHeader = document.querySelector(".site-header");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function closeMobileNav() {
         if (navMenu && navToggle) {
@@ -45,16 +50,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    function switchView(viewName, updateHash = true) {
-        const targetView = document.querySelector(`.app-view[data-view="${viewName}"]`);
-        if (!targetView) return;
+    // One long page: nav links and tiles scroll to their section, and the
+    // active nav link + URL hash follow whichever section is in view.
+    let activeView = null;
+    let spyPausedUntil = 0;
 
-        views.forEach(function (view) {
-            const isTarget = view === targetView;
-            view.classList.toggle("is-active", isTarget);
-            view.hidden = !isTarget;
-        });
-
+    function setActiveView(viewName) {
+        if (viewName === activeView) return;
+        activeView = viewName;
         navLinks.forEach(function (link) {
             const isTarget = link.getAttribute("data-target") === viewName;
             link.classList.toggle("is-active", isTarget);
@@ -64,25 +67,108 @@ document.addEventListener("DOMContentLoaded", function () {
                 link.removeAttribute("aria-current");
             }
         });
-
-        closeMobileNav();
-
-        if (updateHash && VIEW_HASH_MAP[viewName]) {
-            const nextHash = VIEW_HASH_MAP[viewName];
-            if (window.location.hash !== nextHash) {
-                history.pushState(null, "", nextHash);
-            }
+        const nextHash = VIEW_HASH_MAP[viewName];
+        if (nextHash && window.location.hash !== nextHash) {
+            history.replaceState(null, "", nextHash);
         }
-
-        window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    // ---------------------------------------------------------
+    // Infinite loop: sections live in one container. When you near the
+    // bottom, the section that has scrolled far off the top is moved to the
+    // end (and vice versa when scrolling up), and the scroll position is
+    // corrected so nothing on screen moves. Home follows About forever.
+    // ---------------------------------------------------------
+    const viewParent = views.length ? views[0].parentNode : null;
+    let lastScrollY = window.scrollY;
+
+    function orderedViews() {
+        return Array.from(viewParent.children).filter(function (el) {
+            return el.classList.contains("app-view");
+        });
+    }
+
+    function keepSteady(anchor, move) {
+        const before = anchor.getBoundingClientRect().top;
+        move();
+        const shift = anchor.getBoundingClientRect().top - before;
+        if (shift) window.scrollBy({ top: shift, behavior: "instant" });
+    }
+
+    function loopSections(direction) {
+        if (!viewParent || views.length < 3) return;
+        const vh = window.innerHeight;
+        for (let i = 0; i < views.length; i++) {
+            const order = orderedViews();
+            const first = order[0];
+            const last = order[order.length - 1];
+            const roomBelow = document.documentElement.scrollHeight - (window.scrollY + vh);
+
+            if (direction >= 0 && roomBelow < vh * 1.5 && first.getBoundingClientRect().bottom < -40) {
+                keepSteady(order[1], function () { viewParent.appendChild(first); });
+                continue;
+            }
+            if (direction < 0 && window.scrollY < vh * 1.5 && last.getBoundingClientRect().top > vh + 40) {
+                keepSteady(first, function () { viewParent.insertBefore(last, first); });
+                continue;
+            }
+            break;
+        }
+        lastScrollY = window.scrollY;
+    }
+
+    function scrollToView(viewName, smooth) {
+        const target = document.querySelector(`.app-view[data-view="${viewName}"]`);
+        if (!target) return;
+        const behavior = smooth && !reduceMotion.matches ? "smooth" : "instant";
+        if (viewParent && orderedViews()[0] === target) {
+            window.scrollTo({ top: 0, behavior: behavior });
+        } else {
+            target.scrollIntoView({ behavior: behavior, block: "start" });
+        }
+        // Hold the scroll-spy and looping while the smooth scroll travels.
+        spyPausedUntil = performance.now() + (behavior === "smooth" ? 1000 : 0);
+        setActiveView(viewName);
+    }
+
+    function viewInFocus() {
+        // The last section (in current page order) whose top has passed ~35% down the viewport.
+        const line = window.innerHeight * 0.35;
+        const order = viewParent ? orderedViews() : views;
+        let current = order[0];
+        order.forEach(function (view) {
+            if (view.getBoundingClientRect().top <= line) current = view;
+        });
+        return current ? current.getAttribute("data-view") : "home";
+    }
+
+    let scrollQueued = false;
+    function onScroll() {
+        if (scrollQueued) return;
+        scrollQueued = true;
+        requestAnimationFrame(function () {
+            scrollQueued = false;
+            const y = window.scrollY;
+            const direction = Math.sign(y - lastScrollY);
+            lastScrollY = y;
+            if (performance.now() >= spyPausedUntil) {
+                loopSections(direction);
+                setActiveView(viewInFocus());
+            }
+            if (siteHeader) siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+        });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
 
     viewTriggers.forEach(function (trigger) {
         trigger.addEventListener("click", function (event) {
             const target = trigger.getAttribute("data-target");
             if (!target) return;
             event.preventDefault();
-            switchView(target, true);
+            closeMobileNav();
+            scrollToView(target, true);
         });
     });
 
@@ -93,13 +179,19 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    function syncViewFromHash() {
-        const mapped = HASH_VIEW_MAP[window.location.hash] || "home";
-        switchView(mapped, false);
-    }
+    window.addEventListener("hashchange", function () {
+        const mapped = HASH_VIEW_MAP[window.location.hash];
+        if (mapped) scrollToView(mapped, true);
+    });
 
-    window.addEventListener("hashchange", syncViewFromHash);
-    syncViewFromHash();
+    // Open at the section named in the URL (e.g. /#url-check), else at the top.
+    const initialView = HASH_VIEW_MAP[window.location.hash];
+    if (initialView && initialView !== "home") {
+        requestAnimationFrame(function () { scrollToView(initialView, false); });
+    } else {
+        setActiveView("home");
+    }
+    onScroll();
 
     // =========================================================
     // 2. Shared UI Component Helpers
@@ -144,6 +236,162 @@ document.addEventListener("DOMContentLoaded", function () {
         card.appendChild(spinner);
         card.appendChild(text);
         return card;
+    }
+
+    // =========================================================
+    // Analyze/scan overlay: pixel scammer face + percentage bar
+    // =========================================================
+    const scanOverlay = document.getElementById("scan-overlay");
+    const SCAN_MIN_MS = 1800;
+    const SCAN_COPY = {
+        message: {
+            title: "Analyzing message",
+            steps: ["Reading message", "Checking urgency phrases", "Extracting links", "Scoring risk"],
+            done: "Analysis complete",
+        },
+        url: {
+            title: "Analyzing URL",
+            steps: ["Parsing links", "Checking domains", "Looking for lookalikes", "Scoring risk"],
+            done: "Analysis complete",
+        },
+        apk: {
+            title: "Scanning APK",
+            steps: ["Unpacking APK", "Reading manifest", "Checking permissions", "Scoring risk"],
+            done: "Scan complete",
+        },
+    };
+
+    // 16x16 pixel map of an original blocky "scammer" face: hood, call-centre headset with mic,
+    // black domino eye mask, raised brow, and a red bandit bandana over the nose and mouth.
+    const SCAN_FACE_MAP = [
+        "....PPPPPPPP....",
+        "...PHHHHHHHHP...",
+        "..PHHHHHHHHHHP..",
+        ".PHhddddddBdhHP.",
+        ".PHhsBBssBsshHP.",
+        ".PHMMMMMMMMMMHP.",
+        "CCCMMWWMMWWMMCCC",
+        "CcCMMMMMMMMMMCcC",
+        "CcChsssddssshCcC",
+        "CcCRRRRRRRRRRCcC",
+        "CCCRwRRwRRwRRCCC",
+        ".HhRRRwRRTmmmmH.",
+        ".HhhRRRRwRRRhhH.",
+        ".HhhhRRRRRRhhhH.",
+        "..HhhhrRRrhhhH..",
+        "...HHHHrrHHHH...",
+    ];
+    const SCAN_FACE_COLORS = {
+        H: "#1e293b", h: "#0f172a", s: "#e3a77b", d: "#c58758", B: "#3b2416",
+        M: "#05080f", W: "#f1f5f9",
+        R: "#dc2626", r: "#991b1b", w: "#fecaca",
+        P: "#64748b", C: "#475569", c: "#22d3ee", m: "#64748b", T: "#22d3ee",
+    };
+
+    function buildScanFace(svg) {
+        const cell = 10;
+        SCAN_FACE_MAP.forEach(function (row, y) {
+            row.split("").forEach(function (key, x) {
+                const color = SCAN_FACE_COLORS[key];
+                if (!color) return;
+                svg.appendChild(createSvgElement("rect", {
+                    x: x * cell, y: y * cell, width: cell, height: cell, fill: color,
+                }));
+            });
+        });
+        // Pupils sit on the right of each eye and dart left (shifty eyes).
+        const pupils = createSvgElement("g", { class: "scan-pupils" });
+        [[6, 6], [10, 6]].forEach(function (pos) {
+            pupils.appendChild(createSvgElement("rect", {
+                x: pos[0] * cell, y: pos[1] * cell, width: cell, height: cell, fill: "#0b1220",
+            }));
+        });
+        svg.appendChild(pupils);
+        svg.appendChild(createSvgElement("rect", { class: "scan-beam", x: 0, y: 0, width: 160, height: 3 }));
+    }
+
+    const scanFace = document.getElementById("scan-face");
+    if (scanFace && !scanFace.hasChildNodes()) buildScanFace(scanFace);
+
+    function wait(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+    }
+
+    // Starts the overlay. Call setProgress(0..1) for real progress (optional) and
+    // await finish() before rendering results; finish() is safe to call more than once.
+    function startScan(kind) {
+        if (!scanOverlay) {
+            return { setProgress: function () {}, finish: function () { return Promise.resolve(); } };
+        }
+
+        const copy = SCAN_COPY[kind] || SCAN_COPY.message;
+        const titleEl = scanOverlay.querySelector(".scan-title");
+        const stepEl = scanOverlay.querySelector(".scan-step");
+        const barEl = scanOverlay.querySelector(".scan-progress");
+        const fillEl = scanOverlay.querySelector(".scan-progress-fill");
+        const pctEl = scanOverlay.querySelector(".scan-progress-pct");
+
+        const start = performance.now();
+        let shown = 0;
+        let real = 0;
+        let ticking = true;
+        let finishing = null;
+
+        function render(p) {
+            const pct = Math.min(100, Math.floor(p * 100));
+            fillEl.style.transform = "scaleX(" + p.toFixed(3) + ")";
+            pctEl.textContent = pct + "%";
+            barEl.setAttribute("aria-valuenow", String(pct));
+            const stepIndex = Math.min(copy.steps.length - 1, Math.floor(p * copy.steps.length));
+            stepEl.textContent = copy.steps[stepIndex] + "...";
+        }
+
+        function tick() {
+            if (!ticking) return;
+            // Eases toward 90% while waiting; real progress (multi-URL) can push it along.
+            const simulated = 0.9 * (1 - Math.exp(-(performance.now() - start) / 900));
+            shown = Math.max(shown, simulated, Math.min(real, 1) * 0.9);
+            render(shown);
+            setTimeout(tick, 40);
+        }
+
+        titleEl.textContent = copy.title;
+        scanOverlay.classList.remove("is-done", "is-visible");
+        scanOverlay.hidden = false;
+        render(0);
+        requestAnimationFrame(function () { scanOverlay.classList.add("is-visible"); });
+        tick();
+
+        return {
+            setProgress: function (fraction) { real = fraction; },
+            finish: function () {
+                if (finishing) return finishing;
+                finishing = (async function () {
+                    const remaining = SCAN_MIN_MS - (performance.now() - start);
+                    if (remaining > 0) await wait(remaining);
+                    ticking = false;
+
+                    // Ramp the bar to 100%.
+                    const from = shown;
+                    const rampStart = performance.now();
+                    while (true) {
+                        const k = Math.min(1, (performance.now() - rampStart) / 320);
+                        render(from + (1 - from) * (1 - Math.pow(1 - k, 3)));
+                        if (k >= 1) break;
+                        await wait(16);
+                    }
+
+                    scanOverlay.classList.add("is-done");
+                    stepEl.textContent = copy.done;
+                    await wait(450);
+                    scanOverlay.classList.remove("is-visible");
+                    await wait(220);
+                    scanOverlay.hidden = true;
+                    scanOverlay.classList.remove("is-done");
+                })();
+                return finishing;
+            },
+        };
     }
 
     function createErrorBanner(message) {
@@ -406,6 +654,7 @@ document.addEventListener("DOMContentLoaded", function () {
             messageButton.disabled = true;
             messageButton.textContent = "Analyzing...";
             messageResult.appendChild(createLoadingCard("Analyzing message and extracted URLs..."));
+            const scan = startScan("message");
 
             try {
                 const response = await fetch("/analyze-message", {
@@ -415,6 +664,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
 
                 const result = await parseJsonSafe(response);
+                await scan.finish();
                 messageResult.replaceChildren();
 
                 if (!response.ok || !result) {
@@ -517,6 +767,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     )
                 );
             } catch (error) {
+                await scan.finish();
                 messageResult.replaceChildren();
                 messageResult.appendChild(
                     createErrorBanner("Could not connect to the server. Please try again.")
@@ -568,6 +819,8 @@ document.addEventListener("DOMContentLoaded", function () {
             const checkButton = document.getElementById("url-submit");
             checkButton.disabled = true;
             checkButton.textContent = "Analyzing...";
+            const scan = startScan("url");
+            let urlsDone = 0;
 
             try {
                 for (const url of urls) {
@@ -627,8 +880,13 @@ document.addEventListener("DOMContentLoaded", function () {
                             createErrorBanner("Could not analyze " + url + ". Please try again.")
                         );
                         console.error(error);
+                    } finally {
+                        urlsDone += 1;
+                        scan.setProgress(urlsDone / urls.length);
                     }
                 }
+
+                await scan.finish();
 
                 urlResult.appendChild(
                     createSafetyBanner(
@@ -636,6 +894,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     )
                 );
             } finally {
+                await scan.finish();
                 checkButton.disabled = false;
                 checkButton.textContent = "Analyze URL";
             }
@@ -753,6 +1012,7 @@ document.addEventListener("DOMContentLoaded", function () {
             scanButton.disabled = true;
             scanButton.textContent = "Scanning...";
             apkResult.appendChild(createLoadingCard("Performing static APK inspection..."));
+            const scan = startScan("apk");
 
             try {
                 const formData = new FormData();
@@ -764,6 +1024,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
 
                 const result = await parseJsonSafe(response);
+                await scan.finish();
                 apkResult.replaceChildren();
 
                 if (!response.ok || !result || result.success === false) {
@@ -892,6 +1153,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     )
                 );
             } catch (error) {
+                await scan.finish();
                 apkResult.replaceChildren();
                 apkResult.appendChild(
                     createErrorBanner("Could not connect to the server. Please try again.")

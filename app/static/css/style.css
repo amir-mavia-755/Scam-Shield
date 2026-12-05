@@ -121,7 +121,26 @@ body {
     font-size: 0.95rem;
     font-weight: 500;
     border-radius: var(--radius-sm);
+    white-space: nowrap;
     transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+/* Six links: tighten spacing on medium screens so they stay on one line
+   (below 768px the hamburger menu takes over). */
+@media (max-width: 1080px) and (min-width: 769px) {
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-link {
+        padding: 10px 9px;
+        font-size: 0.88rem;
+    }
+
+    .nav-links .nav-link::after {
+        left: 9px;
+        right: 9px;
+    }
 }
 
 .nav-link::after {
@@ -184,24 +203,234 @@ body {
     padding: 36px 0 56px;
 }
 
+/* One long page: every section is shown, stacked in order. */
 .app-view {
-    display: none;
-}
-
-.app-view.is-active {
     display: block;
-    animation: viewEnter 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    scroll-margin-top: 86px;
 }
 
-@keyframes viewEnter {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
+.app-view + .app-view {
+    margin-top: 110px;
+}
+
+/* The page loops: sections get moved around as you scroll, so the browser's own
+   scroll anchoring is turned off and the script keeps the view steady instead. */
+html,
+body {
+    overflow-anchor: none;
+}
+
+/* =================================
+   DEVELOPERS
+================================= */
+
+.dev-heading {
+    margin: 0 0 6px;
+}
+
+.dev-heading span {
+    color: var(--primary-bright);
+}
+
+.dev-grid {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.dev-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 18px 22px;
+    text-align: center;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background: rgba(8, 17, 36, 0.7);
+    transition: border-color var(--transition-fast), translate var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Keep the scroll-reveal fade and the hover effects animating together. */
+.dev-card[data-reveal] {
+    transition:
+        opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        translate 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        scale 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color var(--transition-fast),
+        background-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.dev-card[data-reveal]:nth-child(2) { transition-delay: 90ms, 90ms, 0s, 0s, 0s, 0s, 0s; }
+.dev-card[data-reveal]:nth-child(3) { transition-delay: 180ms, 180ms, 0s, 0s, 0s, 0s, 0s; }
+.dev-card[data-reveal]:nth-child(4) { transition-delay: 270ms, 270ms, 0s, 0s, 0s, 0s, 0s; }
+
+/* Pop-up on hover: springy lift + scale, brighter border, glow, and the photo ring lights up. */
+.dev-card {
+    position: relative;
+}
+
+.dev-card:hover,
+.dev-card:focus-within {
+    z-index: 2;
+    border-color: var(--primary-bright);
+    background-color: rgba(12, 28, 56, 0.92);
+    translate: 0 -12px;
+    scale: 1.06;
+    box-shadow:
+        0 22px 45px rgba(2, 8, 23, 0.65),
+        0 0 0 1px rgba(34, 211, 238, 0.35),
+        0 0 36px rgba(34, 211, 238, 0.28);
+}
+
+.dev-photo {
+    transition: box-shadow 320ms ease, scale 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dev-card:hover .dev-photo,
+.dev-card:focus-within .dev-photo {
+    scale: 1.06;
+    box-shadow: 0 0 34px rgba(34, 211, 238, 0.55);
+}
+
+.dev-card:hover .dev-name {
+    color: var(--primary-bright);
+}
+
+.dev-photo {
+    position: relative;
+    width: 128px;
+    aspect-ratio: 1;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(from 200deg, var(--primary-deep), var(--primary-bright), var(--primary-deep));
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.18);
+}
+
+/* A real photo just drops in here: <img> fills the circle. */
+.dev-photo img,
+.dev-photo-placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #0b1730;
+}
+
+/* Portrait photos: frame on the face (upper part of the picture), not the centre. */
+/* The frame clips the photo to the circle so it can be zoomed in on the face. */
+.dev-photo-frame {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f8fafc;
+}
+
+.dev-photo-frame img {
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 0;
+    object-position: 50% 20%;
+    /* Head-and-shoulders crop for passport-style photos. */
+    transform: scale(1.42);
+    transform-origin: 50% 14%;
+}
+
+.dev-photo-placeholder {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22), transparent 65%),
+        #0b1730;
+}
+
+.dev-initials {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--primary-bright);
+    opacity: 0.9;
+}
+
+.dev-photo-badge {
+    position: absolute;
+    right: 4px;
+    bottom: 6px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-base);
+    background: var(--primary-bright);
+    color: #04121f;
+}
+
+.dev-photo-badge svg {
+    width: 16px;
+    height: 16px;
+}
+
+.dev-name {
+    margin: 0 0 6px;
+    font-size: 1.12rem;
+    color: var(--text);
+    transition: color var(--transition-fast);
+}
+
+.dev-role {
+    margin: 0 0 14px;
+    padding: 3px 10px;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.08);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--primary-bright);
+}
+
+.dev-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+@media (max-width: 960px) {
+    .dev-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+}
+
+@media (max-width: 520px) {
+    .dev-grid {
+        grid-template-columns: 1fr;
     }
+}
+
+.site-footer--inline {
+    margin-top: 56px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+}
+
+.loop-hint {
+    margin-top: 10px !important;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-bright);
+    opacity: 0.75;
 }
 
 /* =================================
@@ -353,13 +582,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.hero-illustration {
-    width: 100%;
-    max-width: 380px;
-    height: auto;
-    filter: drop-shadow(0 18px 36px rgba(2, 8, 23, 0.65));
 }
 
 .trust-strip {
@@ -1295,8 +1517,8 @@ textarea:focus-visible,
         order: -1;
     }
 
-    .hero-illustration {
-        max-width: 280px;
+    .radar-scope {
+        max-width: 300px;
     }
 
     .feature-grid {
