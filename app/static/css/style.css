@@ -1236,6 +1236,59 @@ body {
     color: var(--muted);
 }
 
+.awareness-example {
+    margin-top: 10px !important;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--primary);
+    color: var(--text) !important;
+    font-size: 0.85rem !important;
+}
+
+.awareness-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.awareness-list li + li {
+    margin-top: 6px;
+}
+
+.awareness-reporting-box {
+    margin-top: 20px;
+    padding: 22px;
+    border-radius: var(--radius-md);
+    background: rgba(15, 31, 61, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.awareness-reporting-header h3 {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+    color: var(--primary-bright);
+}
+
+.awareness-reporting-header p {
+    margin: 0 0 14px;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+.awareness-reporting-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.awareness-reporting-col h4 {
+    margin: 0 0 8px;
+    font-size: 0.96rem;
+    color: var(--text);
+}
+
 /* =================================
    FOOTER
 ================================= */
@@ -1287,7 +1340,8 @@ textarea:focus-visible,
 @media (max-width: 960px) {
     .hero-grid,
     .scanner-layout,
-    .awareness-grid {
+    .awareness-grid,
+    .awareness-reporting-grid {
         grid-template-columns: 1fr;
     }
 
