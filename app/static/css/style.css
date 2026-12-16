@@ -301,7 +301,7 @@ body {
 
 .dev-photo {
     position: relative;
-    width: 128px;
+    width: 168px;
     aspect-ratio: 1;
     margin-bottom: 16px;
     border-radius: 50%;
@@ -321,8 +321,7 @@ body {
     background: #0b1730;
 }
 
-/* Portrait photos: frame on the face (upper part of the picture), not the centre. */
-/* The frame clips the photo to the circle so it can be zoomed in on the face. */
+/* Photos are pre-cropped square head-and-shoulders shots (600x600). */
 .dev-photo-frame {
     display: block;
     width: 100%;
@@ -333,13 +332,8 @@ body {
 }
 
 .dev-photo-frame img {
-    height: auto;
-    aspect-ratio: 1;
     border-radius: 0;
-    object-position: 50% 20%;
-    /* Head-and-shoulders crop for passport-style photos. */
-    transform: scale(1.42);
-    transform-origin: 50% 14%;
+    object-position: 50% 30%;
 }
 
 .dev-photo-placeholder {
