@@ -8,6 +8,13 @@ RISK_WEIGHTS = {
     "url_shortener": 15,
     "unencrypted_http": 10,
     "brand_impersonation": 30,
+    "threats": 25,
+    "prize_bait": 35,
+    "job_bait": 35,
+    "remote_access": 35,
+    "callback_request": 15,
+    "suspicious_tld": 15,
+    "apk_download": 30,
 }
 
 def calculate_risk_score(detected_indicators):

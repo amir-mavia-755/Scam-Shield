@@ -20,7 +20,10 @@ def analyze_combined(message):
     url_results = []
 
     for url in extracted_urls:
-        url_result = analyze_url(url)
+        try:
+            url_result = analyze_url(url)
+        except ValueError:
+            continue  # not a usable web address after all
         url_results.append(url_result)
 
     # Step 4: Combine all detected indicators
