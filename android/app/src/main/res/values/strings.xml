@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ScamShield</string>
+    <string name="whatsapp_listener_label">ScamShield WhatsApp checks</string>
+    <string name="share_label">Check with ScamShield</string>
+    <string name="choose_apk">Choose an APK to scan</string>
+    <string name="no_file_picker">No file manager found on this phone.</string>
+    <string name="no_browser">No browser found to open this link.</string>
+    <string name="engine_failed">ScamShield could not start its scanning engine.\n\n%1$s\n\nTry closing and reopening the app.</string>
+    <string name="channel_warn">Scam warnings</string>
+    <string name="channel_warn_desc">Messages from unknown numbers that look risky</string>
+    <string name="channel_safe">Checked messages</string>
+    <string name="channel_safe_desc">Messages from unknown numbers that look safe</string>
+    <string name="notif_high">⚠ Likely scam: %1$s from %2$s</string>
+    <string name="notif_medium">Be careful: %1$s from %2$s</string>
+    <string name="notif_low">✅ Looks safe: %1$s from %2$s</string>
+    <string name="notif_summary">Risk %1$d/100 · %2$s</string>
+    <string name="notif_no_signs">No known scam signs</string>
+    <string name="notif_message">Message: %1$s</string>
+    <string name="advice_high">Don\'t reply, click any link or pay anything.</string>
+    <string name="advice_medium">Don\'t click links. Never share OTPs or PINs.</string>
+    <string name="advice_low">Still never share OTPs or PINs.</string>
+    <string name="reason_urgent">Pressure to act fast</string>
+    <string name="reason_private_details">Asks for private details</string>
+    <string name="reason_money_bait">Money or prize bait</string>
+    <string name="reason_threats">Threats or scare tactics</string>
+    <string name="reason_impersonation">Pretends to be official</string>
+    <string name="reason_short_link">Short link hides the real site</string>
+    <string name="reason_http">Link is not secure</string>
+    <string name="reason_ip_address">Link uses a raw IP address</string>
+    <string name="reason_fake_brand">Fake brand name in the link</string>
+    <string name="reason_prize">Prize you never entered</string>
+    <string name="reason_job">Easy-money job offer</string>
+    <string name="reason_remote_access">Asks you to install a screen-sharing app</string>
+    <string name="reason_callback">Pushes you to call a number</string>
+    <string name="reason_risky_ending">Risky web ending in the link</string>
+    <string name="reason_apk">Link downloads an app file</string>
+</resources>

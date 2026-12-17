@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="shield_bg">#070B14</color>
+    <color name="shield_text">#E6EDF7</color>
+    <color name="shield_cyan">#22D3EE</color>
+    <color name="shield_blue">#3B82F6</color>
+</resources>

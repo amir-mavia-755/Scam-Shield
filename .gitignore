@@ -26,3 +26,6 @@ htmlcov/
 
 # Local logs
 *.log
+
+# Built Android app
+ScamShield.apk
