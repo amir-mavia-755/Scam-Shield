@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ScamShield" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/shield_blue</item>
+        <item name="colorAccent">@color/shield_cyan</item>
+        <item name="android:windowBackground">@color/shield_bg</item>
+        <item name="android:statusBarColor">@color/shield_bg</item>
+        <item name="android:navigationBarColor">@color/shield_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Shown while Python and the local server start up. -->
+    <style name="Theme.ScamShield.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/shield_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.ScamShield</item>
+    </style>
+</resources>
