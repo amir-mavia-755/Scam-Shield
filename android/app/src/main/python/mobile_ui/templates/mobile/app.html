@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#070b14">
+    <title>ScamShield</title>
+    <link rel="stylesheet" href="{{ url_for('mobile.static', filename='app.css') }}">
+</head>
+<body>
+<div class="app" id="app">
+
+    <!-- ============ Top app bar ============ -->
+    <header class="appbar">
+        <div class="appbar-brand">
+            <svg class="appbar-logo" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2 20 5v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3Z" fill="#3b82f6"/>
+                <path d="M12 2 20 5v6c0 5-3.4 9.3-8 11V2Z" fill="#22d3ee"/>
+                <path d="m8.2 11.8 2.6 2.6 5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h1 class="appbar-title" id="appbar-title">ScamShield</h1>
+        </div>
+    </header>
+
+    <main class="screens">
+
+        <!-- ============ Home ============ -->
+        <section class="screen is-active" id="screen-home" data-title="ScamShield">
+            <div class="status-card">
+                <div class="status-shield" aria-hidden="true">
+                    <span class="ring"></span><span class="ring ring--2"></span>
+                    <svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3Z" fill="currentColor"/><path d="m8.2 11.8 2.6 2.6 5-5" fill="none" stroke="#06101f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="status-text">
+                    <p class="status-title">Protection is on</p>
+                    <p class="status-sub" id="status-sub">Checks run on your phone. Nothing you scan leaves this device.</p>
+                </div>
+            </div>
+
+            <!-- Shown only inside the Android app (needs the SMS permission bridge). -->
+            <div class="sms-card" id="sms-card" hidden>
+                <div class="sms-row">
+                    <span class="sms-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+                    <span class="sms-text"><strong>Auto-check SMS</strong><small id="sms-sub">Checks texts from numbers not in your contacts</small></span>
+                    <button class="switch" id="sms-switch" role="switch" aria-checked="false" aria-label="Auto-check SMS"><span class="knob"></span></button>
+                </div>
+                <div class="sms-warn" id="sms-warn" hidden>
+                    <p id="sms-warn-text"></p>
+                    <button class="text-btn" id="sms-fix" hidden>Open settings</button>
+                </div>
+            </div>
+
+            <div class="sms-card" id="wa-card" hidden>
+                <div class="sms-row">
+                    <span class="sms-icon"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a5 5 0 0 1-2-2l.8-.8-1-2z"/></svg></span>
+                    <span class="sms-text"><strong>Auto-check WhatsApp</strong><small id="wa-sub">Checks chats from numbers you haven't saved</small></span>
+                    <button class="switch" id="wa-switch" role="switch" aria-checked="false" aria-label="Auto-check WhatsApp"><span class="knob"></span></button>
+                </div>
+                <div class="sms-warn sms-warn--wrap" id="wa-warn" hidden>
+                    <p id="wa-warn-text"></p>
+                    <button class="text-btn" id="wa-access" hidden>Notification access</button>
+                    <button class="text-btn" id="wa-info" hidden>App info</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">Checks done</span></div>
+                <div class="stat stat--danger"><span class="stat-num" id="stat-risky">0</span><span class="stat-label">Threats flagged</span></div>
+            </div>
+
+            <h2 class="section-title">Check something</h2>
+            <div class="actions">
+                <button class="action ripple" data-go="message">
+                    <span class="action-icon action-icon--msg"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                    <span class="action-text"><strong>Message</strong><small>SMS, WhatsApp, email</small></span>
+                    <svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <button class="action ripple" data-go="link">
+                    <span class="action-icon action-icon--link"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+                    <span class="action-text"><strong>Link</strong><small>Website or short link</small></span>
+                    <svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <button class="action ripple" data-go="apk">
+                    <span class="action-icon action-icon--apk"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
+                    <span class="action-text"><strong>App file (APK)</strong><small>Before you install it</small></span>
+                    <svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+
+            <div class="tip-card">
+                <p class="tip-kicker">The four-second rule</p>
+                <p class="tip-lines"><span>Don't click.</span> <span>Don't share.</span> <span>Don't panic.</span> <span class="accent">Check it first.</span></p>
+            </div>
+
+            <div class="section-head">
+                <h2 class="section-title">Recent checks</h2>
+                <button class="text-btn" id="clear-history" hidden>Clear</button>
+            </div>
+            <ul class="history" id="history"></ul>
+            <div class="empty" id="history-empty">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <p>Your checks will show up here.</p>
+            </div>
+        </section>
+
+        <!-- ============ Message ============ -->
+        <section class="screen" id="screen-message" data-title="Check a message">
+            <p class="lead">Paste a suspicious SMS, WhatsApp or email message. Links inside it are checked too.</p>
+            <div class="field-card">
+                <textarea id="msg-input" maxlength="5000" placeholder="Paste or type the message here…" rows="8"></textarea>
+                <div class="field-bar">
+                    <div class="chips">
+                        <button class="chip ripple" data-paste="msg-input"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste</button>
+                        <button class="chip ripple" data-clear="msg-input" hidden><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>Clear</button>
+                    </div>
+                    <span class="counter" id="msg-count">0 / 5000</span>
+                </div>
+            </div>
+            <p class="hint-title">Try an example</p>
+            <div class="examples">
+                <button class="example ripple" data-example="msg-input"><span>URGENT: Your bank account will be suspended today. Share your OTP to verify: http://bit.ly/secure-kyc</span></button>
+                <button class="example ripple" data-example="msg-input"><span>Congratulations! You won ₹50,000. Pay ₹499 processing fee to claim your prize.</span></button>
+                <button class="example ripple" data-example="msg-input"><span>Hi, are we still meeting at 6 for dinner tomorrow?</span></button>
+            </div>
+            <div class="cta"><button class="btn-primary ripple" id="msg-check" disabled>Check message</button></div>
+        </section>
+
+        <!-- ============ Link ============ -->
+        <section class="screen" id="screen-link" data-title="Check a link">
+            <p class="lead">Got a link you're not sure about? Check it here before you open it.</p>
+            <div class="field-card field-card--row">
+                <svg class="field-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <input id="link-input" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com">
+                <button class="icon-btn" data-clear="link-input" hidden aria-label="Clear"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </div>
+            <div class="chips chips--below">
+                <button class="chip ripple" data-paste="link-input"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste link</button>
+            </div>
+            <div class="info-list">
+                <div class="info-item"><span class="info-dot"></span>Short links (bit.ly, tinyurl…) can hide where they really go.</div>
+                <div class="info-item"><span class="info-dot"></span><span>Fake sites copy brand names: <code>paypal-login.xyz</code> is not PayPal.</span></div>
+                <div class="info-item"><span class="info-dot"></span>ScamShield never opens the link, so checking it is safe.</div>
+            </div>
+            <div class="cta"><button class="btn-primary ripple" id="link-check" disabled>Check link</button></div>
+        </section>
+
+        <!-- ============ APK ============ -->
+        <section class="screen" id="screen-apk" data-title="Scan an app">
+            <p class="lead">Someone sent you an app file? Scan it <em>before</em> installing to see what it can access.</p>
+            <label class="picker ripple" id="apk-picker">
+                <input type="file" id="apk-input" accept=".apk,application/vnd.android.package-archive">
+                <span class="picker-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span>
+                <span class="picker-title" id="apk-title">Choose an APK file</span>
+                <span class="picker-sub" id="apk-sub">Usually in your Downloads folder · up to 100 MB</span>
+            </label>
+            <div class="info-list">
+                <div class="info-item"><span class="info-dot"></span>Fake "bank", "KYC" or "delivery" apps are a common scam.</div>
+                <div class="info-item"><span class="info-dot"></span>Watch out for apps that want to read SMS, call logs or draw over other apps.</div>
+                <div class="info-item"><span class="info-dot"></span>The file is only read, never installed or opened.</div>
+            </div>
+            <div class="cta"><button class="btn-primary ripple" id="apk-check" disabled>Scan app</button></div>
+        </section>
+
+        <!-- ============ More ============ -->
+        <section class="screen" id="screen-more" data-title="About">
+            <div class="about-card">
+                <svg class="about-logo" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2 20 5v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3Z" fill="#3b82f6"/>
+                    <path d="M12 2 20 5v6c0 5-3.4 9.3-8 11V2Z" fill="#22d3ee"/>
+                    <path d="m8.2 11.8 2.6 2.6 5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                    <p class="about-name">ScamShield</p>
+                    <p class="about-ver">Version 1.3 · Works offline</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">How it works</h2>
+            <ol class="steps">
+                <li><span class="step-num">1</span><div><strong>Messages</strong><p>Looks for pressure tactics, requests for OTPs or passwords, prize and payment bait, and checks every link inside.</p></div></li>
+                <li><span class="step-num">2</span><div><strong>Links</strong><p>Spots shortened links, raw IP addresses, insecure http and fake brand names.</p></div></li>
+                <li><span class="step-num">3</span><div><strong>App files</strong><p>Reads the APK's permissions without installing it and flags dangerous ones and risky combinations.</p></div></li>
+            </ol>
+            <p class="note">ScamShield gives warnings, not guarantees. When in doubt, contact the company through its official app or number.</p>
+
+            <h2 class="section-title">Team</h2>
+            <ul class="team">
+                {% for p in team %}
+                <li>
+                    <button class="member ripple" data-member="{{ loop.index0 }}">
+                        <span class="avatar">
+                            {% if p.has_photo %}<img src="{{ url_for('static', filename='img/team/' ~ p.slug ~ '.jpg') }}" alt="" loading="lazy">{% else %}{{ p.initials }}{% endif %}
+                        </span>
+                        <span class="member-text"><strong>{{ p.name }}</strong><small>{{ p.role }}</small></span>
+                        <svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                    <template class="member-desc">{{ p.desc }}</template>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </main>
+
+    <!-- ============ Bottom navigation ============ -->
+    <nav class="tabbar" id="tabbar">
+        <button class="tab is-active" data-tab="home"><span class="tab-ind"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg></span><span class="tab-label">Home</span></button>
+        <button class="tab" data-tab="message"><span class="tab-ind"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="tab-label">Message</span></button>
+        <button class="tab" data-tab="link"><span class="tab-ind"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="tab-label">Link</span></button>
+        <button class="tab" data-tab="apk"><span class="tab-ind"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><span class="tab-label">App scan</span></button>
+        <button class="tab" data-tab="more"><span class="tab-ind"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span><span class="tab-label">About</span></button>
+    </nav>
+
+    <!-- ============ Scanning overlay ============ -->
+    <div class="scan" id="scan" hidden>
+        <div class="scan-face-wrap"><svg class="scan-face" id="scan-face" viewBox="0 0 160 160" shape-rendering="crispEdges" aria-hidden="true"></svg></div>
+        <p class="scan-title" id="scan-title">Checking…</p>
+        <p class="scan-step" id="scan-step">&nbsp;</p>
+        <div class="scan-bar"><span class="scan-fill" id="scan-fill"></span></div>
+        <p class="scan-pct" id="scan-pct">0%</p>
+    </div>
+
+    <!-- ============ Result sheet ============ -->
+    <div class="sheet" id="result" hidden>
+        <div class="sheet-bar">
+            <button class="icon-btn" id="result-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <span class="sheet-title" id="result-heading">Result</span>
+            <span class="sheet-spacer"></span>
+        </div>
+        <div class="sheet-body" id="result-body"></div>
+        <div class="sheet-actions">
+            <button class="btn-secondary ripple" id="result-again">Check another</button>
+            <button class="btn-primary ripple" id="result-done">Done</button>
+        </div>
+    </div>
+
+    <!-- ============ Team member sheet ============ -->
+    <div class="modal" id="member-modal" hidden>
+        <div class="modal-scrim" data-close-modal></div>
+        <div class="modal-card">
+            <span class="modal-grab"></span>
+            <div class="modal-head">
+                <span class="avatar avatar--lg" id="member-avatar"></span>
+                <div><p class="modal-name" id="member-name"></p><p class="modal-role" id="member-role"></p></div>
+            </div>
+            <p class="modal-desc" id="member-desc"></p>
+            <button class="btn-secondary ripple" data-close-modal>Close</button>
+        </div>
+    </div>
+
+    <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+</div>
+
+<script src="{{ url_for('mobile.static', filename='app.js') }}"></script>
+</body>
+</html>
