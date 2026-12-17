@@ -49,7 +49,19 @@ def analyze_url(url):
         "tinyurl.com",
         "t.co",
         "is.gd",
-        "cutt.ly"
+        "cutt.ly",
+        "rb.gy",
+        "shorturl.at",
+        "tiny.cc",
+        "goo.gl",
+        "ow.ly",
+        "s.id",
+        "rebrand.ly",
+        "bit.do",
+        "t.ly",
+        "v.gd",
+        "short.gy",
+        "lnkd.in",
     ]
 
     if hostname in shorteners:
@@ -64,26 +76,63 @@ def analyze_url(url):
             "category": "unencrypted_http",
             "matched_value": "http"
         })
-            # Check 4: Possible brand impersonation
+    # Check 4: Possible brand impersonation
     known_brands = {
-        "paypal": "paypal.com",
-        "google": "google.com"
+        "paypal": ("paypal.com",),
+        "google": ("google.com",),
+        "amazon": ("amazon.in", "amazon.com"),
+        "flipkart": ("flipkart.com",),
+        "paytm": ("paytm.com", "paytm.in"),
+        "phonepe": ("phonepe.com",),
+        "sbi": ("sbi.co.in", "onlinesbi.sbi", "sbi.bank.in", "sbicard.com"),
+        "onlinesbi": ("onlinesbi.sbi", "onlinesbi.com"),
+        "hdfc": ("hdfcbank.com", "hdfc.com", "hdfcbank.bank.in"),
+        "hdfcbank": ("hdfcbank.com", "hdfcbank.bank.in"),
+        "icici": ("icicibank.com", "icicibank.bank.in"),
+        "icicibank": ("icicibank.com", "icicibank.bank.in"),
+        "incometax": ("incometax.gov.in",),
+        "indiapost": ("indiapost.gov.in",),
+        "fedex": ("fedex.com",),
+        "whatsapp": ("whatsapp.com", "whatsapp.net"),
+        "netflix": ("netflix.com",),
     }
 
-    for brand, official_domain in known_brands.items():
+    for brand, official_domains in known_brands.items():
         # Check whether the brand name appears as a separate
         # hostname label or hyphen-separated word.
         pattern = rf"(?<![a-z0-9]){re.escape(brand)}(?![a-z0-9])"
 
-        if (
-            re.search(pattern, hostname)
-            and hostname != official_domain
-            and not hostname.endswith("." + official_domain)
-        ):
+        is_official = any(
+            hostname == domain or hostname.endswith("." + domain)
+            for domain in official_domains
+        )
+
+        if re.search(pattern, hostname) and not is_official:
             detected_indicators.append({
                 "category": "brand_impersonation",
                 "matched_value": brand
             })
+
+    # Check 5: Top-level domains that are cheap and common in scam links
+    suspicious_tlds = (
+        "xyz", "top", "click", "link", "live", "online", "site", "shop", "club",
+        "vip", "icu", "cyou", "buzz", "sbs", "pw", "tk", "ml", "ga", "cf", "gq",
+        "win", "loan", "work", "support", "help", "services",
+    )
+    tld = hostname.rsplit(".", 1)[-1]
+
+    if tld in suspicious_tlds:
+        detected_indicators.append({
+            "category": "suspicious_tld",
+            "matched_value": "." + tld
+        })
+
+    # Check 6: The link downloads an Android app file directly
+    if parsed_url.path.lower().endswith(".apk"):
+        detected_indicators.append({
+            "category": "apk_download",
+            "matched_value": parsed_url.path.rsplit("/", 1)[-1]
+        })
 
     risk_assessment = assess_risk(detected_indicators)
 
