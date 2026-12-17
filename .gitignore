@@ -14,7 +14,9 @@ venv/
 !.env.example
 
 # Editor and operating system files
-.vscode/
+.vscode/*
+!.vscode/
+!.vscode/launch.json
 .DS_Store
 Thumbs.db
 desktop.ini
